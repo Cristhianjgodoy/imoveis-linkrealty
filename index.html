@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imóveis à Venda — Link Realty Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: #ffffff; color: #121212; min-height: 100vh; }
+
+    :root {
+      --primary: #122620;
+      --gold: #b68d40;
+      --light-bg: #f7f8fb;
+      --card-shadow: 0 4px 24px rgba(18,38,32,0.10);
+      --radius: 10px;
+      --nav-height: 80px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: #fff; border-bottom: 1px solid #eee;
+      height: var(--nav-height); display: flex; align-items: center; padding: 0 40px;
+    }
+    .nav-inner { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { height: 52px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 16px; font-weight: 500; color: #121212; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a.active { color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--primary); border-radius: 2px; }
+    .mobile-menu { display: none; position: fixed; top: var(--nav-height); left: 0; right: 0; background: #fff; padding: 20px 30px; border-bottom: 1px solid #eee; box-shadow: 0 8px 20px rgba(0,0,0,0.08); z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 12px 0; font-size: 16px; font-weight: 500; color: #121212; text-decoration: none; border-bottom: 1px solid #f0f0f0; }
+    .mobile-menu a.active { color: var(--gold); }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ===== HERO ===== */
+    .hero { background: var(--primary); color: #f7f7f7; padding: 70px 40px 60px; text-align: center; }
+    .hero h1 { font-size: 42px; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 18px; font-weight: 400; opacity: 0.85; max-width: 560px; margin: 0 auto; line-height: 1.6; }
+
+    /* ===== FILTERS BAR ===== */
+    .filters-bar { background: #fff; border-bottom: 1px solid #ebebeb; }
+    .filters-topbar {
+      max-width: 1200px; margin: 0 auto; padding: 12px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .filter-toggle-btn {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 7px; padding: 9px 18px;
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .filter-toggle-btn:hover { background: #1e3d34; }
+    .filter-toggle-arrow { font-size: 11px; transition: transform 0.2s; display: inline-block; }
+    .filter-toggle-arrow.open { transform: rotate(180deg); }
+    .filters-panel {
+      display: none; border-top: 1px solid #f0f0f0;
+      background: #fafafa;
+    }
+    .filters-panel.open { display: block; }
+    .filters-bar-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 16px 40px; display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap;
+    }
+    .filter-group { display: flex; flex-direction: column; gap: 5px; }
+    .filter-group-label {
+      font-size: 11px; font-weight: 700; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .filter-group-label svg { color: var(--gold); }
+    .filter-select {
+      font-family: 'Poppins', sans-serif; font-size: 13px;
+      padding: 9px 12px; border: 1.5px solid #ddd; border-radius: 7px;
+      background: #fff; color: #121212; cursor: pointer; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s; min-width: 145px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .filter-select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(182,141,64,0.12); }
+    .filter-divider { width: 1px; height: 42px; background: #e5e5e5; margin: 0 2px; align-self: flex-end; }
+    .filter-count { font-size: 14px; color: #666; }
+    .filter-count strong { color: var(--primary); font-size: 16px; }
+    .btn-buscar {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--gold); color: #fff; border: none; border-radius: 7px;
+      padding: 10px 22px; font-family: 'Poppins', sans-serif; font-size: 14px;
+      font-weight: 700; cursor: pointer; transition: background 0.2s; white-space: nowrap;
+    }
+    .btn-buscar:hover { background: #9e7a36; }
+    .filter-reset {
+      background: none; border: none;
+      font-family: 'Poppins', sans-serif; font-size: 11px;
+      font-weight: 500; color: #aaa; cursor: pointer; transition: color 0.2s;
+      text-align: center; text-decoration: underline; padding: 2px 0;
+    }
+    .filter-reset:hover { color: #c0392b; }
+
+    /* ===== LISTINGS ===== */
+    .listings { background: var(--light-bg); padding: 50px 40px 80px; min-height: 400px; }
+    .listings-inner { max-width: 1200px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: #888; }
+    .empty-state h3 { font-size: 22px; color: #444; margin-bottom: 8px; }
+    .empty-state p { font-size: 15px; }
+
+    /* ===== CARD ===== */
+    .card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--card-shadow); display: flex; flex-direction: column; transition: transform 0.25s, box-shadow 0.25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(18,38,32,0.16); }
+    .card-img { position: relative; width: 100%; height: 220px; overflow: hidden; background: #e8eaee; cursor: pointer; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .card:hover .card-img img { transform: scale(1.05); }
+    .card-badge { position: absolute; top: 14px; left: 14px; background: var(--gold); color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 4px; }
+    .card-img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #bbb; gap: 10px; }
+    .card-img-placeholder span { font-size: 13px; }
+    .card-body { padding: 20px 22px 0; flex: 1; }
+    .card-price { font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .card-title { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; line-height: 1.35; }
+    .card-location { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #777; margin-bottom: 4px; }
+    .card-state-tag { display: inline-block; font-size: 11px; font-weight: 700; background: #eef4f2; color: var(--primary); padding: 2px 8px; border-radius: 4px; margin-bottom: 12px; }
+    .card-features { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 14px 0; border-top: 1px solid #f0f0f0; }
+    .feat { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #444; font-weight: 500; }
+    .feat svg { color: var(--gold); flex-shrink: 0; }
+    .card-footer { padding: 16px 22px 20px; display: flex; gap: 10px; }
+    .btn-contact { flex: 1; background: var(--primary); color: #f7f7f7; border: none; border-radius: 5px; padding: 12px 18px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.15s; text-align: center; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn-contact:hover { background: #1e3d34; transform: translateY(-1px); }
+    .btn-details { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 5px; padding: 12px 16px; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .btn-details:hover { background: var(--primary); color: #fff; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--primary); color: #f7f7f7; padding: 40px 40px 30px; text-align: center; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    footer .footer-logo { margin-bottom: 20px; }
+    footer .footer-logo img { height: 44px; filter: brightness(0) invert(1); opacity: 0.9; }
+    footer p { font-size: 14px; opacity: 0.7; margin-bottom: 6px; }
+    footer .footer-links { display: flex; gap: 24px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+    footer .footer-links a { color: #f7f7f7; opacity: 0.6; font-size: 13px; text-decoration: none; transition: opacity 0.2s; }
+    footer .footer-links a:hover { opacity: 1; }
+
+    /* ===== ADMIN TRIGGER ===== */
+    .admin-trigger { position: fixed; bottom: 28px; right: 28px; background: var(--primary); color: #fff; border: none; border-radius: 50px; padding: 13px 22px; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(18,38,32,0.35); display: flex; align-items: center; gap: 8px; transition: background 0.2s, transform 0.2s; z-index: 900; }
+    .admin-trigger:hover { background: #1e3d34; transform: scale(1.04); }
+
+    /* ===== MODAL BASE ===== */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10,20,18,0.65); z-index: 2000; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 520px; box-shadow: 0 24px 80px rgba(0,0,0,0.28); animation: modalIn 0.22s ease; }
+    .modal.wide { max-width: 920px; background: #f4f6f8; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+    /* Modal header */
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 64px; background: var(--primary); border-radius: 16px 16px 0 0; flex-shrink: 0; }
+    .modal-header h2 { font-size: 17px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+    .modal-header-badge { font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: 20px; color: rgba(255,255,255,0.85); }
+    .modal-close { background: rgba(255,255,255,0.12); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; line-height: 1; }
+    .modal-close:hover { background: rgba(255,255,255,0.25); }
+    .modal-body { padding: 24px 28px; }
+
+    /* ===== LOGIN ===== */
+    .login-form { display: flex; flex-direction: column; gap: 16px; }
+    .login-form label { font-size: 13px; font-weight: 600; color: var(--primary); display: block; margin-bottom: 6px; }
+    .login-form input { width: 100%; padding: 12px 14px; border: 1.5px solid #ddd; border-radius: 7px; font-family: 'Poppins', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s; }
+    .login-form input:focus { border-color: var(--gold); }
+    .login-error { color: #c0392b; font-size: 13px; display: none; margin-top: -8px; }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary { background: var(--primary); color: #f7f7f7; border: none; border-radius: 5px; padding: 14px 24px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s; }
+    .btn-primary:hover { background: #1e3d34; }
+    .btn-secondary { background: #f0f0f0; color: #333; border: none; border-radius: 5px; padding: 13px 20px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-secondary:hover { background: #e0e0e0; }
+    .btn-danger { background: #c0392b; color: #fff; border: none; border-radius: 5px; padding: 13px 20px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-danger:hover { background: #a93226; }
+    .btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 5px; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; }
+    .btn-sm-primary { background: var(--primary); color: #fff; }
+    .btn-sm-primary:hover { background: #1e3d34; }
+    .btn-sm-danger { background: #c0392b; color: #fff; }
+    .btn-sm-danger:hover { background: #a93226; }
+
+    /* ===== ADMIN PANEL ===== */
+    /* Tabs */
+    .admin-panel-tabs { display: flex; gap: 4px; padding: 16px 28px 0; background: #fff; border-bottom: 1px solid #e8eaed; }
+    .admin-tab { padding: 10px 16px 12px; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; background: none; border: none; border-bottom: 2.5px solid transparent; color: #9aa3af; transition: all 0.18s; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .admin-tab:hover { color: var(--primary); }
+    .admin-tab.active { color: var(--primary); border-bottom-color: var(--gold); }
+    .admin-tab-icon { font-size: 14px; }
+
+    /* Tab body */
+    .admin-tab-body { padding: 24px 28px; }
+
+    /* Form layout */
+    .admin-form { display: flex; flex-direction: column; gap: 0; }
+    .form-section { background: #fff; border-radius: 12px; border: 1px solid #e8eaed; padding: 20px; margin-bottom: 14px; }
+    .form-section-header { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
+    .form-section-icon { width: 30px; height: 30px; border-radius: 8px; background: #eef3f1; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .form-section-title { font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 11.5px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1.5px solid #e2e5e9; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px; outline: none; transition: border-color 0.18s, box-shadow 0.18s; background: #fff; color: #121212; }
+    .form-group textarea { resize: vertical; min-height: 88px; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(182,141,64,0.12); }
+    .img-preview { width: 100%; height: 130px; border-radius: 7px; object-fit: cover; display: none; margin-top: 6px; border: 1px solid #eee; }
+    .img-preview.visible { display: block; }
+    .form-section-label { font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; border-top: 1px solid #eee; padding-top: 16px; margin-bottom: 12px; }
+
+    /* Form actions */
+    .admin-form-actions { display: flex; gap: 10px; padding: 16px 28px; background: #fff; border-top: 1px solid #e8eaed; position: sticky; bottom: 0; border-radius: 0 0 16px 16px; }
+
+    /* Property list */
+    .admin-prop-list { display: flex; flex-direction: column; gap: 10px; }
+    .admin-prop-item { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 12px; border: 1px solid #e8eaed; padding: 14px 16px; transition: box-shadow 0.18s; }
+    .admin-prop-item:hover { box-shadow: 0 4px 16px rgba(18,38,32,0.09); }
+    .admin-prop-thumb { width: 80px; height: 60px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #e8eaed; }
+    .admin-prop-info { flex: 1; min-width: 0; }
+    .admin-prop-info strong { font-size: 14px; font-weight: 700; color: var(--primary); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+    .admin-prop-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-prop-price { font-size: 13px; font-weight: 700; color: var(--gold); }
+    .admin-prop-detail { font-size: 12px; color: #9aa3af; }
+    .admin-prop-status { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .admin-prop-status.for-sale { background: #e8f5e9; color: #2e7d32; }
+    .admin-prop-status.pending  { background: #fff8e1; color: #f57f17; }
+    .admin-prop-status.sold     { background: #fce4ec; color: #c62828; }
+    .admin-prop-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .icon-btn { background: #f4f6f8; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 14px; transition: all 0.18s; line-height: 1; color: #555; font-weight: 600; }
+    .icon-btn:hover { background: #eef3f1; color: var(--primary); }
+    .icon-btn.del:hover { background: #fff0f0; color: #c0392b; }
+    .admin-empty { text-align: center; padding: 60px 20px; color: #bbb; font-size: 14px; }
+    .admin-empty-icon { font-size: 40px; margin-bottom: 12px; }
+
+    /* ===== STATES MANAGER ===== */
+    .states-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .state-chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; border-radius: 7px; border: 1.5px solid #ddd; font-size: 13px; font-weight: 600; background: #fff; }
+    .state-chip.enabled { border-color: var(--primary); background: #eef4f2; color: var(--primary); }
+    .state-chip.locked { border-color: var(--gold); background: #fdf7ed; color: #7a5c1a; }
+    .state-chip-code { font-weight: 800; }
+    .state-chip-name { font-size: 10px; font-weight: 500; opacity: 0.7; display: block; }
+    .state-remove { background: none; border: none; cursor: pointer; color: #c0392b; font-size: 16px; line-height: 1; padding: 0 2px; }
+    .states-add-row { display: flex; gap: 10px; align-items: flex-end; }
+    .states-add-row .form-group { flex: 1; }
+    .states-section-title { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .states-note { font-size: 12px; color: #888; margin-bottom: 16px; line-height: 1.5; }
+    .fl-lock-badge { display: inline-block; font-size: 10px; background: #fdf7ed; color: #7a5c1a; border: 1px solid #f0d89a; padding: 2px 8px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+
+    /* ===== OWNER FINANCE ===== */
+    /* ── Owner Finance card block ── */
+    .card-of-block { background: linear-gradient(135deg,#f0faf3,#e8f5e9); border: 1.5px solid #a5d6a7; border-radius: 9px; padding: 10px 12px; margin-bottom: 6px; display: flex; flex-direction: column; gap: 0; }
+    .of-badge { display: inline-flex; align-items: center; gap: 5px; background: #1a6b3a; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.06em; margin-bottom: 7px; white-space: nowrap; width: fit-content; }
+    .card-of-row { display: flex; align-items: baseline; gap: 6px; }
+    .card-of-label { font-size: 10px; font-weight: 700; color: #5a9e6f; text-transform: uppercase; letter-spacing: 0.05em; min-width: 52px; }
+    .card-of-main  { font-size: 20px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .card-of-monthly { font-size: 14px; font-weight: 700; color: #2e7d32; }
+    .card-of-parcelas { font-size: 11px; color: #777; margin-left: 2px; }
+    .card-of-divider { border: none; border-top: 1px solid #b2dfb2; margin: 6px 0; }
+    .card-of-cash  { font-size: 11px; color: #777; display: flex; align-items: center; gap: 4px; }
+    .card-of-cash strong { color: var(--primary); font-size: 13px; font-weight: 700; }
+    /* Detail OF box */
+    .detail-of-box { background: linear-gradient(135deg,#f0faf3,#e6f5ea); border: 1.5px solid #a5d6a7; border-radius: 12px; padding: 18px 22px; margin-bottom: 8px; }
+    .detail-of-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .detail-of-badge { background: #1a6b3a; color: #fff; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 5px; letter-spacing: 0.07em; text-transform: uppercase; }
+    .detail-of-title { font-size: 15px; font-weight: 700; color: #1a6b3a; }
+    .detail-of-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 14px; }
+    .detail-of-item { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.6); border-radius: 8px; padding: 10px 14px; }
+    .detail-of-label { font-size: 10px; color: #5a9e6f; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+    .detail-of-val   { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .detail-of-sub   { font-size: 11px; color: #888; }
+    .detail-of-cash  { margin-top: 12px; padding-top: 12px; border-top: 1px solid #b2dfb2; font-size: 13px; color: #555; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .detail-of-cash-label { display: flex; align-items: center; gap: 5px; }
+    .detail-of-cash strong { color: var(--primary); font-size: 18px; font-weight: 800; }
+    /* ── Owner Finance toggle switch ── */
+    .of-switch-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #f6fdf8; border: 1.5px solid #c8e6c9; border-radius: 9px; cursor: pointer; user-select: none; transition: background 0.15s; }
+    .of-switch-row:hover { background: #edf7f0; }
+    .of-switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .of-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .of-slider { position: absolute; cursor: pointer; inset: 0; background: #c8c8c8; border-radius: 24px; transition: background 0.2s; }
+    .of-slider:before { content: ''; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .of-switch input:checked + .of-slider { background: #1a6b3a; }
+    .of-switch input:checked + .of-slider:before { transform: translateX(20px); }
+    .of-switch-text { flex: 1; }
+    .of-switch-label { font-size: 14px; font-weight: 600; color: #1a6b3a; display: block; }
+    .of-switch-hint { font-size: 11px; color: #888; display: block; margin-top: 1px; }
+    /* ── Owner Finance active highlight ── */
+    .of-active-highlight {
+      background: #edfaf2 !important;
+      border-color: #6fcf97 !important;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .of-active-highlight input,
+    .of-active-highlight select {
+      background: #f5fdf8 !important;
+      border-color: #6fcf97 !important;
+    }
+    #ofFields.of-fields-active {
+      background: #edfaf2;
+      border: 1.5px solid #6fcf97;
+      border-radius: 9px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    /* ── Photo add tile ── */
+    .photo-add-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 7px; border: 2px dashed #d0d0d0; aspect-ratio: 4/3; cursor: pointer; color: #bbb; font-size: 11px; font-weight: 600; transition: border-color 0.2s, color 0.2s; background: transparent; }
+    .photo-add-tile:hover { border-color: var(--gold); color: var(--gold); }
+    /* Admin OF toggle */
+    .of-toggle-wrap { background: #f6fdf8; border: 1.5px solid #c8e6c9; border-radius: 9px; padding: 12px 16px; }
+    .of-toggle-header { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .of-toggle-check { width: 18px; height: 18px; accent-color: #1a6b3a; cursor: pointer; flex-shrink: 0; }
+    .of-toggle-text { font-size: 14px; font-weight: 600; color: #1a6b3a; }
+    .of-fields { margin-top: 14px; padding-top: 14px; border-top: 1px solid #c8e6c9; }
+
+    /* ===== DETAIL MODAL ===== */
+    .detail-imgs { position: relative; height: 260px; overflow: hidden; border-radius: var(--radius); background: #e0e0e0; margin-bottom: 20px; }
+    .detail-imgs img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-info { display: flex; flex-direction: column; gap: 12px; }
+    .detail-price { font-size: 30px; font-weight: 800; color: var(--primary); }
+    .detail-title { font-size: 18px; font-weight: 700; }
+    .detail-location { color: #777; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+    .detail-state-city { display: flex; gap: 8px; flex-wrap: wrap; }
+    .detail-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+    .detail-tag.state { background: #eef4f2; color: var(--primary); }
+    .detail-tag.city { background: #f0f0f0; color: #555; }
+    .detail-feats { display: flex; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+    .detail-feat { display: flex; align-items: center; gap: 7px; font-size: 14px; color: #444; }
+    .detail-feat svg { color: var(--gold); }
+    .detail-desc { font-size: 14px; line-height: 1.7; color: #555; }
+    .detail-cta { display: flex; gap: 12px; margin-top: 10px; }
+    .btn-whatsapp { flex: 1; background: #25d366; color: #fff; border: none; border-radius: 5px; padding: 14px 18px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; text-decoration: none; }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+    .btn-email { flex: 1; background: var(--primary); color: #f7f7f7; border: none; border-radius: 5px; padding: 14px 18px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; text-decoration: none; }
+    .btn-email:hover { background: #1e3d34; }
+
+    /* Status colors */
+    .status-forsale  { background:#e8f5e9; color:#1b5e20; }
+    .status-pending  { background:#fff3e0; color:#e65100; }
+    .status-sold     { background:#fce4ec; color:#880e4f; }
+    .card-year { font-size: 11px; color: #999; margin-bottom: 10px; }
+
+    /* ===== PHOTO MANAGER ===== */
+    .photo-manager { border: 1.5px solid #ddd; border-radius: 9px; overflow: hidden; background: #fafafa; }
+    .photo-add-row { display: flex; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #eee; background: #fff; }
+    .photo-add-row textarea { flex: 1; padding: 9px 12px; border: 1.5px solid #ddd; border-radius: 7px; font-family: 'Poppins', sans-serif; font-size: 13px; outline: none; transition: border-color 0.2s; resize: none; min-height: 40px; max-height: 120px; overflow-y: auto; line-height: 1.5; }
+    .photo-add-row textarea:focus { border-color: var(--gold); }
+    .photo-add-row textarea::placeholder { color: #bbb; }
+    .photo-add-btn { background: var(--primary); color: #fff; border: none; border-radius: 7px; padding: 9px 16px; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.2s; align-self: flex-start; }
+    .photo-add-btn:hover { background: #1e3d34; }
+    /* Bookmarklet section */
+    .bm-box { background: #fffbf0; border: 1.5px solid #f0d896; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+    .bm-title { font-size: 12px; font-weight: 700; color: #7a5c1a; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .bm-steps { font-size: 12px; color: #555; line-height: 1.7; margin-bottom: 10px; }
+    .bm-steps strong { color: var(--primary); }
+    .bm-link { display: inline-flex; align-items: center; gap: 7px; background: var(--gold); color: #fff; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 6px; text-decoration: none; cursor: grab; border: 2px dashed rgba(255,255,255,0.5); transition: background 0.2s; }
+    .bm-link:hover { background: #a07030; }
+    .bm-hint { font-size: 11px; color: #999; margin-top: 6px; }
+    /* ── Photo grid ── */
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 14px; min-height: 70px; transition: background 0.2s; }
+    .photo-grid.drop-active { background: #fdf7ed; outline: 2px dashed var(--gold); outline-offset: -4px; border-radius: 8px; }
+    /* ── Photo thumb ── */
+    .photo-thumb { position: relative; border-radius: 9px; overflow: hidden; background: #ddd; aspect-ratio: 4/3; border: 2.5px solid transparent; transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s; cursor: grab; user-select: none; }
+    .photo-thumb.main-photo { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(182,141,64,0.2); }
+    .photo-thumb.is-dragging { opacity: 0.3; cursor: grabbing; }
+    .photo-thumb.drag-target { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(182,141,64,0.45); }
+    .photo-thumb img { width: 100%; height: 100%; display: block; pointer-events: none; }
+    /* Gradient overlay on hover */
+    .photo-thumb-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7px 7px 6px; background: linear-gradient(to bottom, rgba(0,0,0,0.52) 0%, transparent 42%, transparent 58%, rgba(0,0,0,0.52) 100%); opacity: 0; transition: opacity 0.2s; }
+    .photo-thumb:hover .photo-thumb-overlay { opacity: 1; }
+    .photo-main-badge { font-size: 8px; font-weight: 800; background: var(--gold); color: #fff; padding: 2px 7px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.06em; align-self: flex-start; opacity: 0; }
+    .photo-thumb.main-photo .photo-main-badge { opacity: 1; }
+    .photo-thumb-actions { display: flex; gap: 5px; justify-content: flex-end; }
+    .photo-act-btn { background: rgba(255,255,255,0.92); border: none; border-radius: 5px; width: 28px; height: 28px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; transition: background 0.15s, transform 0.1s; }
+    .photo-act-btn:hover { background: #fff; transform: scale(1.08); }
+    .photo-drag-hint { font-size: 9px; color: rgba(255,255,255,0.8); text-align: center; padding-bottom: 2px; }
+    /* ── Photo URL row ── */
+    .photo-url-row { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-top: 1px solid #f0f0f0; }
+    .photo-url-input { flex: 1; font-family: 'Poppins', sans-serif; font-size: 12px; padding: 7px 10px; border: 1.5px solid #e0e0e0; border-radius: 6px; outline: none; color: #333; transition: border-color 0.2s; }
+    .photo-url-input:focus { border-color: var(--gold); }
+    .photo-url-btn { flex-shrink: 0; font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 700; padding: 7px 13px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+    .photo-url-btn:hover { background: #1e3d34; }
+    .photo-fit-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid #eee; background: #fff; }
+    .photo-fit-label { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .photo-fit-opts { display: flex; gap: 6px; }
+    .photo-fit-opt { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #555; cursor: pointer; padding: 5px 10px; border: 1.5px solid #ddd; border-radius: 5px; transition: all 0.15s; user-select: none; }
+    .photo-fit-opt:hover { border-color: var(--primary); color: var(--primary); }
+    .photo-fit-opt.selected { border-color: var(--gold); background: #fdf7ed; color: #7a5c1a; font-weight: 600; }
+    .photo-fit-opt input { accent-color: var(--gold); }
+
+    .form-section-label { font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; border-top: 1px solid #eee; padding-top: 16px; margin-bottom: 12px; }
+
+    /* ===== DETAIL GALLERY ===== */
+    .detail-gallery { display: grid; border-radius: 10px; overflow: hidden; margin-bottom: 20px; background: #111; }
+    .detail-gallery.single { grid-template-columns: 1fr; height: 320px; cursor: pointer; }
+    .detail-gallery.multi  { grid-template-columns: 1fr 116px; height: 360px; gap: 4px; }
+    .detail-gallery-main { position: relative; overflow: hidden; cursor: pointer; }
+    .detail-gallery-main img { width: 100%; height: 100%; display: block; transition: transform 0.35s; }
+    .detail-gallery-main:hover img { transform: scale(1.04); }
+    .detail-gallery-expand { position: absolute; bottom: 10px; left: 12px; display: flex; align-items: center; gap: 5px; background: rgba(0,0,0,0.55); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(4px); pointer-events: none; }
+    .detail-gallery-thumbs { display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+    .detail-thumb { flex: 1; min-height: 0; position: relative; overflow: hidden; cursor: pointer; }
+    .detail-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s, transform 0.25s; }
+    .detail-thumb:hover img { opacity: 0.75; transform: scale(1.06); }
+    .detail-thumb-more { position: absolute; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; font-weight: 700; }
+
+    /* ===== LIGHTBOX ===== */
+    .lb-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+    .lb-overlay.open { display: flex; }
+    .lb-close { position: absolute; top: 18px; right: 22px; background: rgba(255,255,255,0.12); border: none; color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 1; }
+    .lb-close:hover { background: rgba(255,255,255,0.25); }
+    .lb-center { position: relative; display: flex; align-items: center; gap: 16px; }
+    .lb-img-wrap { max-width: 86vw; max-height: 74vh; display: flex; align-items: center; justify-content: center; }
+    .lb-img-wrap img { max-width: 86vw; max-height: 74vh; object-fit: contain; display: block; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,0.6); }
+    .lb-arrow { background: rgba(255,255,255,0.13); border: none; color: #fff; width: 50px; height: 50px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0; }
+    .lb-arrow:hover { background: rgba(255,255,255,0.28); }
+    .lb-arrow:disabled { opacity: 0.2; cursor: default; }
+    .lb-counter { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 12px; text-align: center; }
+    .lb-thumbs { display: flex; gap: 7px; margin-top: 10px; overflow-x: auto; max-width: 90vw; padding-bottom: 2px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.3) transparent; }
+    .lb-thumbs::-webkit-scrollbar { height: 4px; }
+    .lb-thumbs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 4px; }
+    .lb-thumb { width: 68px; height: 50px; border-radius: 5px; overflow: hidden; cursor: pointer; opacity: 0.45; border: 2px solid transparent; flex-shrink: 0; transition: opacity 0.2s, border-color 0.2s; }
+    .lb-thumb:hover { opacity: 0.75; }
+    .lb-thumb.active { opacity: 1; border-color: var(--gold); }
+    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ===== PHOTO EDITOR ===== */
+    .pe-overlay { position: fixed; inset: 0; z-index: 13000; background: rgba(0,0,0,0.93); display: none; align-items: center; justify-content: center; padding: 10px; }
+    .pe-overlay.open { display: flex; }
+    .pe-modal { background: #14141f; border-radius: 14px; width: min(980px,100%); max-height: 96vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,0.9); }
+    .pe-hdr { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; background: #0a0a14; border-bottom: 1px solid #252540; flex-shrink: 0; }
+    .pe-hdr-l { display: flex; align-items: center; gap: 10px; }
+    .pe-hdr-title { color: #fff; font-size: 14px; font-weight: 700; }
+    .pe-idx-badge { font-size: 11px; background: #252540; color: #888; padding: 2px 8px; border-radius: 10px; }
+    .pe-hdr-close { background: none; border: none; color: #666; font-size: 22px; cursor: pointer; line-height: 1; padding: 2px 6px; border-radius: 4px; transition: color 0.2s; }
+    .pe-hdr-close:hover { color: #fff; }
+    /* Body: canvas + sidebar */
+    .pe-body { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+    .pe-canvas-area { flex: 1; display: flex; align-items: center; justify-content: center; background: #070710; padding: 16px; position: relative; }
+    .pe-canvas-area canvas { border-radius: 6px; max-width: 100%; max-height: 68vh; display: block; box-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+    .pe-canvas-area canvas.pe-crop-mode { cursor: crosshair; }
+    .pe-sidebar { width: 226px; flex-shrink: 0; background: #14141f; border-left: 1px solid #252540; display: flex; flex-direction: column; overflow: hidden; }
+    .pe-tabs { display: flex; padding: 12px 12px 0; gap: 4px; flex-shrink: 0; }
+    .pe-tab { flex: 1; padding: 7px 4px; background: #1e1e30; border: 1px solid #2a2a45; color: #555; border-radius: 7px 7px 0 0; border-bottom: none; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.15s; letter-spacing: 0.03em; }
+    .pe-tab.on { background: #1c1c2e; color: #ccc; border-color: #3a3a60; }
+    .pe-panels { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 13px; background: #1c1c2e; border-top: 1px solid #3a3a60; }
+    /* Controls */
+    .pe-grp { display: flex; flex-direction: column; gap: 7px; }
+    .pe-grp-lbl { font-size: 10px; font-weight: 700; color: #444; text-transform: uppercase; letter-spacing: 0.08em; display: flex; justify-content: space-between; align-items: center; }
+    .pe-grp-lbl em { font-style: normal; color: #888; font-weight: 500; text-transform: none; font-size: 11px; }
+    .pe-row { display: flex; gap: 5px; }
+    .pebtn { flex: 1; padding: 7px 5px; background: #1a1a30; border: 1px solid #2e2e50; color: #888; border-radius: 5px; font-size: 11px; cursor: pointer; text-align: center; transition: all 0.15s; white-space: nowrap; font-family: 'Poppins',sans-serif; }
+    .pebtn:hover { background: #252545; color: #ccc; }
+    .pebtn.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .pe-slider { width: 100%; accent-color: var(--gold); cursor: pointer; margin: 2px 0; }
+    .pe-hr { border: none; border-top: 1px solid #252540; }
+    /* Crop hint */
+    .pe-crop-hint { font-size: 10px; color: #555; text-align: center; line-height: 1.5; padding: 4px 6px; background: #141424; border-radius: 6px; border: 1px solid #252540; }
+    .pe-crop-hint strong { color: #888; }
+    /* Footer */
+    .pe-ftr { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #0a0a14; border-top: 1px solid #252540; flex-shrink: 0; }
+    .pe-ftr-info { flex: 1; font-size: 10px; color: #444; }
+    .pebtn-ghost { padding: 9px 14px; background: #1a1a30; border: 1px solid #2e2e50; color: #888; border-radius: 7px; font-size: 12px; cursor: pointer; font-family: 'Poppins',sans-serif; transition: all 0.15s; }
+    .pebtn-ghost:hover { color: #ccc; border-color: #4a4a70; }
+    .pebtn-apply { padding: 10px 24px; background: var(--gold); border: none; color: #fff; border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Poppins',sans-serif; transition: background 0.2s; }
+    .pebtn-apply:hover { background: #9e7a36; }
+
+    /* ===== NOTIFICATION ===== */
+    .notif { position: fixed; bottom: 90px; right: 28px; background: var(--primary); color: #fff; padding: 13px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 20px rgba(0,0,0,0.2); z-index: 9999; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none; }
+    .notif.show { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) {
+      header { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 50px 20px 40px; }
+      .hero h1 { font-size: 28px; }
+      .filters-topbar { padding: 10px 20px; }
+      .filters-bar-inner { padding: 12px 20px; }
+      .listings { padding: 30px 20px 60px; }
+      .grid { grid-template-columns: 1fr; }
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
+      .modal.wide { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-inner">
+    <a href="https://linkrealty.consulting/" class="nav-logo">
+      <img src="https://linkrealty.consulting/wp-content/uploads/2025/11/logo-linkrealty-1.webp" alt="Link Realty Consulting" />
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="https://linkrealty.consulting/">Home</a></li>
+        <li><a href="https://linkrealty.consulting/educacional">Educacional</a></li>
+        <li><a href="https://linkrealty.consulting/sobre-nos">Sobre Nós</a></li>
+        <li><a href="#" class="active">Imóveis à Venda</a></li>
+        <li><a href="https://linkrealty.consulting/terms-conditions">Terms &amp; Conditions</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="https://linkrealty.consulting/">Home</a>
+  <a href="https://linkrealty.consulting/educacional">Educacional</a>
+  <a href="https://linkrealty.consulting/sobre-nos">Sobre Nós</a>
+  <a href="#" class="active">Imóveis à Venda</a>
+  <a href="https://linkrealty.consulting/terms-conditions">Terms &amp; Conditions</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <h1>Imóveis <span>à Venda</span></h1>
+  <p>Explore nossa seleção de oportunidades imobiliárias nos Estados Unidos.</p>
+</section>
+
+<!-- ===== FILTERS BAR ===== -->
+<div class="filters-bar">
+  <div class="filters-topbar">
+    <span class="filter-count" id="filterCount"></span>
+    <button class="filter-toggle-btn" onclick="toggleFilters()" id="filterToggleBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+      Filtros
+      <span class="filter-toggle-arrow" id="filterArrow">▾</span>
+    </button>
+  </div>
+
+  <div class="filters-panel" id="filtersPanel">
+    <div class="filters-bar-inner">
+
+      <div class="filter-group">
+        <span class="filter-group-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 5h18M6 10h12M10 15h4"/></svg>
+          Estado
+        </span>
+        <select class="filter-select" id="filterState" onchange="onStateChange()"></select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-group-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Cidade / Condado
+        </span>
+        <select class="filter-select" id="filterCity" onchange="applyFilters()">
+          <option value="">Todas as cidades</option>
+        </select>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-group-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Tipo
+        </span>
+        <select class="filter-select" id="filterType" onchange="applyFilters()">
+          <option value="">Todos os tipos</option>
+          <option value="Casa">Casa</option>
+          <option value="Apartamento">Apartamento</option>
+          <option value="Terreno">Terreno</option>
+          <option value="Comercial">Comercial</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-group-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Status
+        </span>
+        <select class="filter-select" id="filterStatus" onchange="applyFilters()">
+          <option value="">Todos</option>
+          <option value="For Sale">For Sale</option>
+          <option value="Pending">Pending</option>
+          <option value="SOLD">SOLD</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-group-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="9" y2="18"/></svg>
+          Ordenar por
+        </span>
+        <select class="filter-select" id="filterOrder" onchange="applyFilters()">
+          <option value="newest">Mais recentes</option>
+          <option value="price_asc">Menor preço</option>
+          <option value="price_desc">Maior preço</option>
+        </select>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;align-self:flex-end">
+        <button class="btn-buscar" onclick="applyFilters()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Buscar
+        </button>
+        <button class="filter-reset" onclick="resetFilters()">Limpar filtros</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LISTINGS ===== -->
+<section class="listings">
+  <div class="listings-inner">
+    <div class="grid" id="propertyGrid"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="https://linkrealty.consulting/wp-content/uploads/2025/11/logo-linkrealty-1.webp" alt="Link Realty Consulting" />
+    </div>
+    <p>© 2025 Link Realty Consulting. Todos os direitos reservados.</p>
+    <p>Consultoria inteligente em investimentos de Tax Deed</p>
+    <div class="footer-links">
+      <a href="https://linkrealty.consulting/terms-conditions">Terms &amp; Conditions</a>
+      <a href="https://linkrealty.consulting/data-policy">Data Policy</a>
+      <a href="https://linkrealty.consulting/sobre-nos">Sobre Nós</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== ADMIN TRIGGER ===== -->
+<button class="admin-trigger" onclick="openAdminLogin()">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+  Área ADM
+</button>
+
+<!-- ===== NOTIFICATION ===== -->
+<div class="notif" id="notif"></div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🔐 Acesso Administrativo</h2>
+      <button class="modal-close" onclick="closeModal('loginOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="login-form">
+        <div>
+          <label>Senha de acesso</label>
+          <input type="password" id="adminPass" placeholder="Digite a senha..." onkeydown="if(event.key==='Enter') doLogin()" />
+          <div class="login-error" id="loginError">Senha incorreta. Tente novamente.</div>
+        </div>
+        <button class="btn-primary" onclick="doLogin()">Entrar no Painel</button>
+        <div style="text-align:center;margin-top:12px">
+          <button onclick="sendPasswordRecovery()" style="background:none;border:none;color:var(--gold);font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif;text-decoration:underline;">
+            Esqueceu a senha?
+          </button>
+        </div>
+        <div id="recoveryMsg" style="display:none;margin-top:10px;padding:10px 14px;background:#f0faf4;border:1px solid #b2dfcb;border-radius:7px;font-size:13px;color:#256941;text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL MODAL ===== -->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal wide">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <h2>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Painel de Imóveis
+        <span class="modal-header-badge">Link Realty Consulting</span>
+      </h2>
+      <button class="modal-close" onclick="closeModal('adminOverlay')">✕</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-panel-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('list', this)">
+        <span class="admin-tab-icon">🏘️</span> Cadastrados
+      </button>
+      <button class="admin-tab" onclick="switchAdminTab('add', this)">
+        <span class="admin-tab-icon">➕</span> Novo imóvel
+      </button>
+      <button class="admin-tab" onclick="switchAdminTab('states', this)">
+        <span class="admin-tab-icon">🗺️</span> Estados
+      </button>
+      <button class="admin-tab" onclick="switchAdminTab('settings', this)">
+        <span class="admin-tab-icon">⚙️</span> Configurações
+      </button>
+    </div>
+
+    <!-- TAB: LIST -->
+    <div id="adminTab-list">
+      <div class="admin-tab-body">
+        <div class="admin-prop-list" id="adminPropList"></div>
+      </div>
+    </div>
+
+    <!-- TAB: ADD/EDIT -->
+    <div id="adminTab-add" style="display:none">
+      <div class="admin-form">
+        <input type="hidden" id="editId" value="" />
+        <div id="formFields">
+        <div class="admin-tab-body" style="padding-bottom:0">
+
+          <!-- Identificação -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">🏷️</div>
+              <span class="form-section-title">Identificação</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Título do imóvel *</label>
+                <input type="text" id="fTitle" placeholder="Ex: Casa em Orlando, FL" />
+              </div>
+              <div class="form-group">
+                <label>Tipo *</label>
+                <select id="fType">
+                  <option>Casa</option>
+                  <option>Apartamento</option>
+                  <option>Terreno</option>
+                  <option>Comercial</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Localização -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">📍</div>
+              <span class="form-section-title">Localização</span>
+            </div>
+            <div class="form-row" style="margin-bottom:14px">
+              <div class="form-group">
+                <label>Estado *</label>
+                <select id="fState" onchange="onAdminStateChange()">
+                  <!-- populated by all US states -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Cidade / Condado *</label>
+                <input type="text" id="fCity" placeholder="Ex: Orlando" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Endereço completo *</label>
+              <input type="text" id="fLocation" placeholder="Ex: 123 Main St, Orlando, FL 32801" />
+            </div>
+          </div>
+
+          <!-- Valores -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">💰</div>
+              <span class="form-section-title">Valores</span>
+            </div>
+            <div class="form-row" style="margin-bottom:16px">
+              <div class="form-group">
+                <label>Preço (USD) *</label>
+                <input type="number" id="fPrice" placeholder="Ex: 250000" min="0" />
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select id="fStatus">
+                  <option>For Sale</option>
+                  <option>Pending</option>
+                  <option>SOLD</option>
+                </select>
+              </div>
+            </div>
+            <!-- Owner Finance toggle -->
+            <div class="of-switch-row" onclick="document.getElementById('fOwnerFinance').click();event.stopPropagation()">
+              <label class="of-switch" onclick="event.stopPropagation()">
+                <input type="checkbox" id="fOwnerFinance" onchange="toggleOFFields(this)">
+                <span class="of-slider"></span>
+              </label>
+              <div class="of-switch-text">
+                <span class="of-switch-label">Aceita Owner Finance</span>
+                <span class="of-switch-hint">Financiamento próprio — sem banco</span>
+              </div>
+            </div>
+            <div class="of-fields" id="ofFields" style="display:none;margin-top:14px">
+              <div class="form-row" style="margin-bottom:14px">
+                <div class="form-group">
+                  <label>Entrada (Down Payment) $</label>
+                  <input type="number" id="fOFEntrada" placeholder="Ex: 15000" min="0" />
+                </div>
+                <div class="form-group">
+                  <label>Prestação Mensal $/mês</label>
+                  <input type="number" id="fOFPrestacao" placeholder="Ex: 500" min="0" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nº de Parcelas (meses)</label>
+                  <input type="number" id="fOFParcelas" placeholder="Ex: 120" min="1" />
+                </div>
+                <div class="form-group">
+                  <label>Preço à Vista (Cash) $</label>
+                  <input type="number" id="fOFCashPrice" placeholder="Deixe vazio = usa preço acima" min="0" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Características -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">🏠</div>
+              <span class="form-section-title">Características</span>
+            </div>
+            <div class="form-row-3" style="margin-bottom:14px">
+              <div class="form-group">
+                <label>Quartos (Beds)</label>
+                <input type="number" id="fBeds" placeholder="0" min="0" />
+              </div>
+              <div class="form-group">
+                <label>Banheiros (Baths)</label>
+                <input type="number" id="fBaths" placeholder="0" min="0" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label>Garagem (vagas)</label>
+                <input type="number" id="fGarage" placeholder="0" min="0" />
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Área (sqft)</label>
+                <input type="number" id="fArea" placeholder="Ex: 1500" min="0" />
+              </div>
+              <div class="form-group">
+                <label>Área em Acres</label>
+                <input type="number" id="fAcres" placeholder="Ex: 0.25" min="0" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label>Ano de construção</label>
+                <input type="number" id="fYear" placeholder="Ex: 2005" min="1800" max="2099" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Fotos -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">🖼️</div>
+              <span class="form-section-title">Fotos</span>
+            </div>
+            <div class="photo-manager">
+              <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none" onchange="handlePhotoFileUpload(this)" />
+              <div class="photo-grid" id="photoGrid"></div>
+              <div class="photo-url-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#aaa;flex-shrink:0"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <input type="text" id="photoUrlInput" class="photo-url-input" placeholder="Cole URL de uma foto e pressione Enter" onkeydown="if(event.key==='Enter'){event.preventDefault();addPhotoFromUrl()}" />
+                <button class="photo-url-btn" onclick="addPhotoFromUrl()" title="Adicionar foto por URL">+ URL</button>
+              </div>
+              <div style="padding:4px 14px 8px;font-size:11px;color:#bbb;display:flex;align-items:center;gap:6px">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Arraste fotos de outra aba do navegador direto para o grid
+              </div>
+            </div>
+          </div>
+
+          <!-- Descrição -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">📝</div>
+              <span class="form-section-title">Descrição</span>
+            </div>
+            <div class="form-group">
+              <textarea id="fDesc" rows="4" placeholder="Descreva o imóvel, características e oportunidade de investimento..."></textarea>
+            </div>
+          </div>
+
+          <!-- Contato -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">📞</div>
+              <span class="form-section-title">Contato</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>WhatsApp</label>
+                <input type="text" id="fWhatsapp" placeholder="+1 407 000 0000" />
+              </div>
+              <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="fEmail" placeholder="contato@linkrealty.consulting" />
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /admin-tab-body -->
+        </div><!-- /formFields -->
+
+        <!-- Sticky save bar -->
+        <div class="admin-form-actions">
+          <button class="btn-primary" onclick="saveProperty()" style="flex:1">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Salvar Imóvel
+          </button>
+          <button class="btn-secondary" onclick="clearForm()">Limpar</button>
+        </div>
+
+      </div><!-- /admin-form -->
+    </div><!-- /adminTab-add -->
+
+    <!-- TAB: STATES -->
+    <div id="adminTab-states" style="display:none">
+      <div class="admin-tab-body">
+        <p class="states-note">
+          Escolha quais <strong>estados americanos</strong> aparecem nos filtros para os clientes.
+        </p>
+        <div class="states-section-title">Estados ativos para os clientes</div>
+        <div id="activeStatesGrid" class="states-grid"></div>
+        <div class="states-section-title" style="margin-top:20px">Adicionar estado</div>
+        <div class="states-add-row">
+          <div class="form-group" style="flex:1">
+            <select class="filter-select" id="stateToAdd" style="width:100%">
+              <option value="">— Selecione um estado —</option>
+            </select>
+          </div>
+          <button class="btn-sm btn-sm-primary" onclick="addState()" style="padding:10px 20px;border-radius:6px">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: SETTINGS -->
+    <div id="adminTab-settings" style="display:none">
+      <div class="admin-tab-body">
+        <div style="max-width:420px">
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-icon">🔑</div>
+              <span class="form-section-title">Segurança</span>
+            </div>
+            <div class="form-group" style="margin-bottom:14px">
+              <label>Nova senha</label>
+              <input type="password" id="newPass1" placeholder="Mínimo 6 caracteres" />
+            </div>
+            <div class="form-group" style="margin-bottom:16px">
+              <label>Confirmar nova senha</label>
+              <input type="password" id="newPass2" placeholder="Repita a nova senha" />
+            </div>
+            <button class="btn-primary" onclick="changePassword()">Atualizar Senha</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal-overlay" id="detailOverlay">
+  <div class="modal wide">
+    <div class="modal-header">
+      <h2 id="detailTitle">Detalhes do Imóvel</h2>
+      <button class="modal-close" onclick="closeModal('detailOverlay')">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lb-overlay" id="lbOverlay">
+  <button class="lb-close" onclick="closeLightbox()" title="Fechar">✕</button>
+  <div class="lb-center">
+    <button class="lb-arrow" id="lbPrev" onclick="lightboxNav(-1)">❮</button>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <button class="lb-arrow" id="lbNext" onclick="lightboxNav(1)">❯</button>
+  </div>
+  <div class="lb-counter" id="lbCounter"></div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<!-- ===== PHOTO EDITOR ===== -->
+<div id="peOverlay" class="pe-overlay" onclick="if(event.target===this)closePhotoEditor()">
+  <div class="pe-modal" onclick="event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="pe-hdr">
+      <div class="pe-hdr-l">
+        <span class="pe-hdr-title">✏️ Editor de Foto</span>
+        <span class="pe-idx-badge" id="peIdxBadge">Foto 1</span>
+      </div>
+      <button class="pe-hdr-close" onclick="closePhotoEditor()" title="Fechar">✕</button>
+    </div>
+
+    <!-- Body: canvas + sidebar -->
+    <div class="pe-body">
+
+      <!-- Canvas -->
+      <div class="pe-canvas-area" id="peCanvasArea">
+        <canvas id="peCanvas"></canvas>
+        <!-- Crop overlay drawn on top via JS -->
+        <canvas id="peCropCanvas" style="position:absolute;top:0;left:0;pointer-events:none;display:none;"></canvas>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="pe-sidebar">
+
+        <!-- Tabs -->
+        <div class="pe-tabs">
+          <button class="pe-tab on"  id="peTabAdjust" onclick="peSetTab('adjust')">🎨 Ajustar</button>
+          <button class="pe-tab"     id="peTabCrop"   onclick="peSetTab('crop')">✂️ Cortar</button>
+        </div>
+
+        <!-- Panels -->
+        <div class="pe-panels" id="pePanels">
+
+          <!-- ADJUST PANEL -->
+          <div id="peAdjPanel">
+
+            <!-- Rotate & Flip -->
+            <div class="pe-grp">
+              <div class="pe-grp-lbl">Rotação &amp; Espelhar</div>
+              <div class="pe-row">
+                <button class="pebtn" onclick="peRotate(-90)" title="Girar 90° esq.">↺ 90°</button>
+                <button class="pebtn" onclick="peRotate(90)"  title="Girar 90° dir.">↻ 90°</button>
+              </div>
+              <div class="pe-row">
+                <button class="pebtn" id="peFlipH" onclick="peToggleFlip('h')" title="Espelhar horizontal">⇄ H</button>
+                <button class="pebtn" id="peFlipV" onclick="peToggleFlip('v')" title="Espelhar vertical">⇅ V</button>
+              </div>
+            </div>
+
+            <hr class="pe-hr">
+
+            <!-- Brightness -->
+            <div class="pe-grp">
+              <div class="pe-grp-lbl">
+                Brilho
+                <em id="peBrightVal">0</em>
+              </div>
+              <input type="range" class="pe-slider" id="peBright" min="-100" max="100" value="0"
+                     oninput="peUpdate('bright')">
+            </div>
+
+            <!-- Contrast -->
+            <div class="pe-grp">
+              <div class="pe-grp-lbl">
+                Contraste
+                <em id="peContrastVal">0</em>
+              </div>
+              <input type="range" class="pe-slider" id="peContrast" min="-100" max="100" value="0"
+                     oninput="peUpdate('contrast')">
+            </div>
+
+            <!-- Saturation -->
+            <div class="pe-grp">
+              <div class="pe-grp-lbl">
+                Saturação
+                <em id="peSatVal">0</em>
+              </div>
+              <input type="range" class="pe-slider" id="peSat" min="-100" max="100" value="0"
+                     oninput="peUpdate('sat')">
+            </div>
+
+            <!-- Sharpness / Warmth visual-only -->
+            <div class="pe-grp">
+              <div class="pe-grp-lbl">
+                Temperatura
+                <em id="peWarmVal">0</em>
+              </div>
+              <input type="range" class="pe-slider" id="peWarm" min="-100" max="100" value="0"
+                     oninput="peUpdate('warm')">
+            </div>
+
+            <hr class="pe-hr">
+
+            <!-- Fit / Exibição -->
+
+            <hr class="pe-hr">
+
+            <!-- Reset -->
+            <button class="pebtn" style="width:100%;margin-top:2px" onclick="peResetFilters()">↺ Resetar ajustes</button>
+
+          </div><!-- /peAdjPanel -->
+
+          <!-- CROP PANEL -->
+          <div id="peCropPanel" style="display:none">
+            <div class="pe-crop-hint">
+              <strong>Arraste</strong> na imagem para selecionar a área de corte.
+            </div>
+            <hr class="pe-hr">
+            <button class="pebtn" style="width:100%;color:#c0392b;border-color:#c0392b"
+                    onclick="peClearCrop()">✕ Limpar seleção</button>
+            <button class="pebtn" style="width:100%;margin-top:4px;background:var(--gold);color:#fff;border-color:var(--gold)"
+                    onclick="peApplyCropNow()">✂️ Aplicar corte</button>
+          </div><!-- /peCropPanel -->
+
+        </div><!-- /pe-panels -->
+      </div><!-- /pe-sidebar -->
+    </div><!-- /pe-body -->
+
+    <!-- Footer -->
+    <div class="pe-ftr">
+      <span class="pe-ftr-info" id="peFtrInfo">Edite a foto e clique em Salvar.</span>
+      <button class="pebtn-ghost" onclick="closePhotoEditor()">Cancelar</button>
+      <button class="pebtn-apply" onclick="applyPhotoEdit()">💾 Salvar foto</button>
+    </div>
+
+  </div><!-- /pe-modal -->
+</div><!-- /peOverlay -->
+
+<!-- ===== SCRIPT ===== -->
+<script>
+// ── CONSTANTS ─────────────────────────────────────────────────────────
+const ADMIN_PASS_KEY = 'lrc_admin_pass';
+const PROPS_KEY      = 'lrc_properties';
+const STATES_KEY     = 'lrc_active_states';
+const DEFAULT_PASS   = 'LinkRealty2025';
+
+// All US states for dropdown
+const ALL_US_STATES = [
+  {code:'AL',name:'Alabama'},{code:'AK',name:'Alaska'},{code:'AZ',name:'Arizona'},
+  {code:'AR',name:'Arkansas'},{code:'CA',name:'California'},{code:'CO',name:'Colorado'},
+  {code:'CT',name:'Connecticut'},{code:'DE',name:'Delaware'},{code:'FL',name:'Florida'},
+  {code:'GA',name:'Georgia'},{code:'HI',name:'Hawaii'},{code:'ID',name:'Idaho'},
+  {code:'IL',name:'Illinois'},{code:'IN',name:'Indiana'},{code:'IA',name:'Iowa'},
+  {code:'KS',name:'Kansas'},{code:'KY',name:'Kentucky'},{code:'LA',name:'Louisiana'},
+  {code:'ME',name:'Maine'},{code:'MD',name:'Maryland'},{code:'MA',name:'Massachusetts'},
+  {code:'MI',name:'Michigan'},{code:'MN',name:'Minnesota'},{code:'MS',name:'Mississippi'},
+  {code:'MO',name:'Missouri'},{code:'MT',name:'Montana'},{code:'NE',name:'Nebraska'},
+  {code:'NV',name:'Nevada'},{code:'NH',name:'New Hampshire'},{code:'NJ',name:'New Jersey'},
+  {code:'NM',name:'New Mexico'},{code:'NY',name:'New York'},{code:'NC',name:'North Carolina'},
+  {code:'ND',name:'North Dakota'},{code:'OH',name:'Ohio'},{code:'OK',name:'Oklahoma'},
+  {code:'OR',name:'Oregon'},{code:'PA',name:'Pennsylvania'},{code:'RI',name:'Rhode Island'},
+  {code:'SC',name:'South Carolina'},{code:'SD',name:'South Dakota'},{code:'TN',name:'Tennessee'},
+  {code:'TX',name:'Texas'},{code:'UT',name:'Utah'},{code:'VT',name:'Vermont'},
+  {code:'VA',name:'Virginia'},{code:'WA',name:'Washington'},{code:'WV',name:'West Virginia'},
+  {code:'WI',name:'Wisconsin'},{code:'WY',name:'Wyoming'}
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────
+let properties   = [];
+let activeStates = [];
+let editingId    = null;
+
+// ── INIT ───────────────────────────────────────────────────────────────
+function init() {
+  // Load active states (default: FL only)
+  const savedStates = localStorage.getItem(STATES_KEY);
+  activeStates = savedStates ? JSON.parse(savedStates) : ['FL'];
+
+  // Load properties
+  const saved = localStorage.getItem(PROPS_KEY);
+  if (saved) {
+    try {
+      properties = JSON.parse(saved);
+      // Migrate old data: fill missing fields added in newer versions
+      let migrated = false;
+      properties.forEach(p => {
+        if (p.year      === undefined) { p.year      = null;    migrated = true; }
+        if (p.acres     === undefined) { p.acres     = null;    migrated = true; }
+        if (p.photoFit  === undefined) { p.photoFit  = 'cover'; migrated = true; }
+        if (p.state     === undefined) { p.state     = 'FL';    migrated = true; }
+        if (p.city      === undefined) { p.city      = '';      migrated = true; }
+        // Migrate old status values to English
+        if (p.status === 'Disponível')   { p.status = 'For Sale'; migrated = true; }
+        if (p.status === 'Em negociação'){ p.status = 'Pending';  migrated = true; }
+        // Migrate Owner Finance fields
+        if (p.ownerFinance === undefined) { p.ownerFinance = false; migrated = true; }
+      });
+      // Inject Owner Finance demo properties if not already present
+      const allSamples = getSampleProperties();
+      ['demo_of1','demo_of2'].forEach(demoId => {
+        if (!properties.find(p => p.id === demoId)) {
+          const demo = allSamples.find(p => p.id === demoId);
+          if (demo) { properties.splice(2, 0, demo); migrated = true; }
+        }
+      });
+      if (migrated) saveToStorage();
+    } catch(e) { properties = []; }
+  } else {
+    properties = getSampleProperties();
+    saveToStorage();
+  }
+
+  populateStateFilter();
+  populateAdminStateSelect();
+  renderGrid();
+}
+
+function getSampleProperties() {
+  const now = Date.now();
+  const d   = 86400000;
+  return [
+    // ── CASAS ──────────────────────────────────────────────────────────
+    {
+      id:'demo_c1', title:'Casa Residencial – Orlando', type:'Casa', state:'FL', city:'Orlando',
+      price:285000, status:'For Sale', year:2004,
+      location:'4821 Windhover Dr, Orlando, FL 32819',
+      beds:3, baths:2, area:1780, acres:0.22, garage:2,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80',
+        'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=900&q=80',
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80',
+        'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=80',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80'
+      ],
+      desc:'Casa unifamiliar em bairro tranquilo de Orlando. Cozinha atualizada, quintal amplo e ótimo potencial de locação. Adquirida via Tax Deed — excelente oportunidade de investimento.',
+      whatsapp:'', email:'', createdAt: now - d * 2
+    },
+    {
+      id:'demo_c2', title:'Casa com Piscina – Kissimmee', type:'Casa', state:'FL', city:'Kissimmee',
+      price:319000, status:'For Sale', year:2009,
+      location:'501 Lake Daisy Way, Kissimmee, FL 34743',
+      beds:4, baths:3, area:2100, acres:0.15, garage:2,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=900&q=80',
+        'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80',
+        'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?w=900&q=80',
+        'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=80'
+      ],
+      desc:'Ampla casa com piscina privativa próxima aos parques temáticos. Piso porcelanato, área gourmet coberta, garagem dupla. Histórico comprovado de aluguel por temporada (Airbnb/VRBO).',
+      whatsapp:'', email:'', createdAt: now - d * 1
+    },
+
+    // ── OWNER FINANCE DEMO ────────────────────────────────────────────
+    {
+      id:'demo_of1', title:'Casa Owner Finance – Kissimmee', type:'Casa', state:'FL', city:'Kissimmee',
+      price:189000, status:'For Sale', year:2001,
+      location:'3312 Bermuda Ave, Kissimmee, FL 34741',
+      beds:3, baths:2, area:1420, acres:0.18, garage:1,
+      photoFit:'cover',
+      ownerFinance: true,
+      ofEntrada:    15000,
+      ofPrestacao:  900,
+      ofParcelas:   180,
+      ofCashPrice:  175000,
+      images:[
+        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=80',
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80',
+        'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=900&q=80',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80'
+      ],
+      desc:'Casa residencial em Kissimmee com Owner Finance disponível. Entrada acessível e parcelas fixas — sem banco, sem burocracia. 3 quartos, 2 banheiros, garagem e quintal. Ótima localização próxima à SR-192 e aos parques temáticos.',
+      whatsapp:'', email:'', createdAt: now - d * 1
+    },
+    {
+      id:'demo_of2', title:'Terreno Owner Finance – Ocala', type:'Terreno', state:'FL', city:'Ocala',
+      price:42000, status:'For Sale', year:null,
+      location:'NW 10th St, Ocala, FL 34475',
+      beds:0, baths:0, area:null, acres:0.35, garage:0,
+      photoFit:'cover',
+      ownerFinance: true,
+      ofEntrada:    5000,
+      ofPrestacao:  350,
+      ofParcelas:   120,
+      ofCashPrice:  38000,
+      images:[
+        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80',
+        'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80',
+        'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&q=80'
+      ],
+      desc:'Terreno plano em Ocala com Owner Finance facilitado. Apenas $5.000 de entrada e parcelas fixas de $350/mês por 10 anos — sem aprovação bancária. Área em crescimento com boa valorização. Tax Deed — documentação limpa.',
+      whatsapp:'', email:'', createdAt: now - d * 0
+    },
+
+    // ── TERRENOS ───────────────────────────────────────────────────────
+    {
+      id:'demo_t01', title:'Terreno Residencial – Tampa', type:'Terreno', state:'FL', city:'Tampa',
+      price:72000, status:'For Sale', year:null,
+      location:'5th Ave N, Tampa, FL 33604',
+      beds:0, baths:0, area:null, acres:0.15, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80',
+        'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80',
+        'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80'
+      ],
+      desc:'Lote residencial plano e cercado em bairro em crescimento de Tampa. Infraestrutura completa: água, luz e esgoto disponíveis. Pronto para construção. Obtido via Tax Deed, sem dívidas.',
+      whatsapp:'', email:'', createdAt: now - d * 5
+    },
+    {
+      id:'demo_t02', title:'Terreno Comercial – St. Petersburg', type:'Terreno', state:'FL', city:'St. Petersburg',
+      price:185000, status:'For Sale', year:null,
+      location:'2200 Central Ave, St. Petersburg, FL 33713',
+      beds:0, baths:0, area:null, acres:0.22, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80',
+        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80',
+        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=900&q=80'
+      ],
+      desc:'Lote comercial de alto potencial na corridor da Central Ave. Zoneamento misto permite uso residencial ou comercial. Excelente fluxo de pessoas e acesso ao transporte público.',
+      whatsapp:'', email:'', createdAt: now - d * 3
+    },
+    {
+      id:'demo_t03', title:'Terreno – Ocala (Marion County)', type:'Terreno', state:'FL', city:'Ocala',
+      price:48000, status:'For Sale', year:null,
+      location:'NW 35th Ave, Ocala, FL 34475',
+      beds:0, baths:0, area:null, acres:0.28, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&q=80',
+        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80',
+        'https://images.unsplash.com/photo-1417325384643-4e1c89134ec3?w=900&q=80'
+      ],
+      desc:'Terreno plano em área de expansão residencial de Ocala. Região com crescimento acelerado e boa valorização. Tax Deed — documentação limpa. Ótimo para investidores de longo prazo.',
+      whatsapp:'', email:'', createdAt: now - d * 7
+    },
+    {
+      id:'demo_t04', title:'Terreno à Beira de Lago – Leesburg', type:'Terreno', state:'FL', city:'Leesburg',
+      price:95000, status:'For Sale', year:null,
+      location:'Lake Harris Blvd, Leesburg, FL 34748',
+      beds:0, baths:0, area:null, acres:0.40, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80',
+        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80',
+        'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80'
+      ],
+      desc:'Raro lote com frente para o Lago Harris, um dos lagos mais valorizados da Flórida. Área tranquila, perfeita para construção de residência de alto padrão ou casa de temporada.',
+      whatsapp:'', email:'', createdAt: now - d * 4
+    },
+    {
+      id:'demo_t05', title:'Terreno Residencial – Gainesville', type:'Terreno', state:'FL', city:'Gainesville',
+      price:59000, status:'For Sale', year:null,
+      location:'SW 24th Terrace, Gainesville, FL 32608',
+      beds:0, baths:0, area:null, acres:0.20, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80',
+        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=900&q=80'
+      ],
+      desc:'Lote residencial próximo à Universidade da Flórida (UF). Alta demanda de locação na região. Ótimo para construção ou revenda. Adquirido via Tax Deed sem pendências fiscais.',
+      whatsapp:'', email:'', createdAt: now - d * 6
+    },
+    {
+      id:'demo_t06', title:'Lote de Esquina – Lakeland', type:'Terreno', state:'FL', city:'Lakeland',
+      price:67500, status:'For Sale', year:null,
+      location:'E Memorial Blvd, Lakeland, FL 33801',
+      beds:0, baths:0, area:null, acres:0.18, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1448630360428-65456885c650?w=900&q=80',
+        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80',
+        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80'
+      ],
+      desc:'Lote de esquina com ótima visibilidade, entre dois bairros residenciais consolidados de Lakeland. Infraestrutura completa disponível. Possibilidade de uso misto.',
+      whatsapp:'', email:'', createdAt: now - d * 8
+    },
+    {
+      id:'demo_t07', title:'Terreno Rural – Sebring (Highlands County)', type:'Terreno', state:'FL', city:'Sebring',
+      price:39000, status:'For Sale', year:null,
+      location:'US-27 S, Sebring, FL 33870',
+      beds:0, baths:0, area:null, acres:1.25, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1417325384643-4e1c89134ec3?w=900&q=80',
+        'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&q=80',
+        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80'
+      ],
+      desc:'Terreno rural de 1,25 acres às margens da US-27. Acesso direto pela rodovia, ideal para uso agrícola, pecuário ou desenvolvimento futuro. Região com grande potencial de valorização.',
+      whatsapp:'', email:'', createdAt: now - d * 12
+    },
+    {
+      id:'demo_t08', title:'Terreno para Construção – Daytona Beach', type:'Terreno', state:'FL', city:'Daytona Beach',
+      price:82000, status:'Pending', year:null,
+      location:'Beville Rd, Daytona Beach, FL 32114',
+      beds:0, baths:0, area:null, acres:0.23, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80',
+        'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80'
+      ],
+      desc:'Lote plano e nivelado em região de forte crescimento imobiliário próxima à praia. Zoneamento residencial unifamiliar. Tax Deed registrada — título limpo para construção imediata.',
+      whatsapp:'', email:'', createdAt: now - d * 9
+    },
+    {
+      id:'demo_t09', title:'Terreno Arborizado – Brooksville', type:'Terreno', state:'FL', city:'Brooksville',
+      price:44000, status:'For Sale', year:null,
+      location:'Sunshine Grove Rd, Brooksville, FL 34601',
+      beds:0, baths:0, area:null, acres:0.55, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=900&q=80',
+        'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80',
+        'https://images.unsplash.com/photo-1417325384643-4e1c89134ec3?w=900&q=80'
+      ],
+      desc:'Lote arborizado de 0,55 acres em área rural de Brooksville. Ambiente sossegado, ideal para chácara ou residência de campo. Acesso por estrada pavimentada. Sem restrições de HOA.',
+      whatsapp:'', email:'', createdAt: now - d * 11
+    },
+    {
+      id:'demo_t10', title:'Terreno – Port Charlotte (Charlotte County)', type:'Terreno', state:'FL', city:'Port Charlotte',
+      price:55000, status:'For Sale', year:null,
+      location:'El Jobean Rd, Port Charlotte, FL 33953',
+      beds:0, baths:0, area:null, acres:0.23, garage:0,
+      photoFit:'cover',
+      images:[
+        'https://images.unsplash.com/photo-1448630360428-65456885c650?w=900&q=80',
+        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80',
+        'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=900&q=80'
+      ],
+      desc:'Lote residencial bem localizado em Port Charlotte, uma das cidades mais procuradas do sudoeste da Flórida. Infraestrutura disponível, sem inundação (Flood Zone X). Tax Deed sem pendências.',
+      whatsapp:'', email:'', createdAt: now - d * 14
+    }
+  ];
+}
+
+function saveToStorage() {
+  try {
+    localStorage.setItem(PROPS_KEY, JSON.stringify(properties));
+  } catch(e) {
+    if (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014) {
+      // Quota exceeded: retry without mirrored (base64) photos
+      const trimmed = properties.map(p => ({
+        ...p,
+        photos: (p.photos || []).filter(u => !u.startsWith('data:'))
+      }));
+      try {
+        localStorage.setItem(PROPS_KEY, JSON.stringify(trimmed));
+        showNotif('⚠️ Armazenamento cheio: fotos espelhadas removidas. Exporte os dados como backup.');
+      } catch(e2) {
+        showNotif('❌ Armazenamento esgotado. Exporte os dados antes de continuar.');
+      }
+    }
+  }
+}
+
+function saveStatesToStorage() {
+  localStorage.setItem(STATES_KEY, JSON.stringify(activeStates));
+}
+
+// ── STATE FILTER ───────────────────────────────────────────────────────
+function populateStateFilter() {
+  const sel = document.getElementById('filterState');
+  sel.innerHTML = '';
+  const allOption = new Option('Todos os estados', '');
+  sel.appendChild(allOption);
+
+  const sorted = [...activeStates].sort((a,b) => {
+    if (a === 'FL') return -1;
+    if (b === 'FL') return 1;
+    return a.localeCompare(b);
+  });
+
+  sorted.forEach(code => {
+    const st = ALL_US_STATES.find(s => s.code === code);
+    const label = st ? `${code} — ${st.name}` : code;
+    sel.appendChild(new Option(label, code));
+  });
+
+  // Default: FL selected
+  sel.value = 'FL';
+  populateCityFilter('FL');
+  applyFilters();
+}
+
+function onStateChange() {
+  const state = document.getElementById('filterState').value;
+  populateCityFilter(state);
+  applyFilters();
+}
+
+function populateCityFilter(state) {
+  const sel = document.getElementById('filterCity');
+  sel.innerHTML = '<option value="">Todas as cidades</option>';
+
+  const cities = [...new Set(
+    properties
+      .filter(p => !state || p.state === state)
+      .map(p => p.city)
+      .filter(Boolean)
+  )].sort();
+
+  cities.forEach(city => sel.appendChild(new Option(city, city)));
+}
+
+function resetFilters() {
+  document.getElementById('filterState').value = 'FL';
+  populateCityFilter('FL');
+  document.getElementById('filterCity').value = '';
+  document.getElementById('filterType').value = '';
+  document.getElementById('filterStatus').value = '';
+  document.getElementById('filterOrder').value = 'newest';
+  applyFilters();
+}
+
+// ── RENDER GRID ────────────────────────────────────────────────────────
+function applyFilters() {
+  const state  = document.getElementById('filterState').value;
+  const city   = document.getElementById('filterCity').value;
+  const type   = document.getElementById('filterType').value;
+  const status = document.getElementById('filterStatus').value;
+  const order  = document.getElementById('filterOrder').value;
+
+  let filtered = [...properties];
+  if (state)  filtered = filtered.filter(p => p.state === state);
+  if (city)   filtered = filtered.filter(p => p.city === city);
+  if (type)   filtered = filtered.filter(p => p.type === type);
+  if (status) filtered = filtered.filter(p => p.status === status);
+  if (order === 'price_asc')  filtered.sort((a,b) => a.price - b.price);
+  if (order === 'price_desc') filtered.sort((a,b) => b.price - a.price);
+  if (order === 'newest')     filtered.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+
+  renderGrid(filtered);
+}
+
+function renderGrid(list) {
+  const grid  = document.getElementById('propertyGrid');
+  const data  = list !== undefined ? list : properties;
+  const count = document.getElementById('filterCount');
+
+  if (data.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><h3>Nenhum imóvel encontrado</h3><p>Ajuste os filtros ou aguarde novos cadastros.</p></div>`;
+    count.innerHTML = '';
+    return;
+  }
+
+  count.innerHTML = `<strong>${data.length}</strong> imóvel${data.length !== 1 ? 's' : ''} encontrado${data.length !== 1 ? 's' : ''}`;
+  grid.innerHTML = data.map(p => cardHTML(p)).join('');
+}
+
+function statusBadge(status) {
+  const map = {
+    'For Sale': { bg:'#27ae60', text:'#fff' },
+    'Pending':  { bg:'#e67e22', text:'#fff' },
+    'SOLD':     { bg:'#c0392b', text:'#fff' }
+  };
+  const s = map[status] || { bg:'#888', text:'#fff' };
+  return `<div style="position:absolute;bottom:10px;right:12px;background:${s.bg};color:${s.text};font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.04em">${status}</div>`;
+}
+
+function areaStr(p) {
+  const parts = [];
+  if (p.area  > 0) parts.push(Number(p.area).toLocaleString() + ' sqft');
+  if (p.acres > 0) parts.push(p.acres + ' ac');
+  return parts.join(' / ');
+}
+
+function cardHTML(p) {
+  const imgSrc     = p.images && p.images[0] ? p.images[0] : null;
+  const stateLabel = p.state ? `${p.state}${p.city ? ' · ' + p.city : ''}` : '';
+  const areaTxt    = areaStr(p);
+  const fmt        = n => '$' + Number(n).toLocaleString('en-US');
+
+  const hasOF = p.ownerFinance && (p.ofEntrada || p.ofPrestacao);
+  const priceBlock = hasOF ? `
+    <div class="card-of-block">
+      <span class="of-badge">💰 OWNER FINANCE</span>
+      ${p.ofEntrada ? `
+        <div class="card-of-row">
+          <span class="card-of-label">Entrada</span>
+          <span class="card-of-main">${fmt(p.ofEntrada)}</span>
+        </div>` : ''}
+      ${p.ofPrestacao ? `
+        <div class="card-of-row">
+          <span class="card-of-label">Parcela</span>
+          <span class="card-of-monthly">${fmt(p.ofPrestacao)}/mês</span>
+          ${p.ofParcelas ? `<span class="card-of-parcelas">× ${p.ofParcelas}</span>` : ''}
+        </div>` : ''}
+      <hr class="card-of-divider"/>
+      <div class="card-of-cash">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        À Vista: <strong>${fmt(p.ofCashPrice || p.price)}</strong>
+      </div>
+    </div>` : `<div class="card-price">${fmt(p.price)}</div>`;
+
+  return `
+  <div class="card">
+    <div class="card-img" onclick="openDetail('${p.id}')">
+      ${imgSrc
+        ? `<img src="${imgSrc}" alt="${p.title}" loading="lazy" style="object-fit:${p.photoFit||'cover'}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+           <div class="card-img-placeholder" style="display:none"><span>Imagem indisponível</span></div>`
+        : `<div class="card-img-placeholder">
+             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+             <span>Sem foto</span></div>`}
+      <span class="card-badge">${p.type}</span>
+      ${statusBadge(p.status)}
+    </div>
+    <div class="card-body">
+      ${priceBlock}
+      <div class="card-title">${p.title}</div>
+      <div class="card-location">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        ${p.location}
+      </div>
+      ${stateLabel ? `<span class="card-state-tag">${stateLabel}</span>` : ''}
+      <div class="card-features">
+        ${p.beds   > 0 ? `<span class="feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 14h20"/><path d="M6 14v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg>${p.beds} bd</span>` : ''}
+        ${p.baths  > 0 ? `<span class="feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/></svg>${p.baths} ba</span>` : ''}
+        ${areaTxt  ? `<span class="feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>${areaTxt}</span>` : ''}
+        ${p.garage > 0 ? `<span class="feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>${p.garage} gar</span>` : ''}
+        ${p.year   > 0 ? `<span class="feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Built ${p.year}</span>` : ''}
+      </div>
+    </div>
+    <div class="card-footer">
+      <button class="btn-contact" onclick="contactProperty('${p.id}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.64 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        Entrar em Contato
+      </button>
+      <button class="btn-details" onclick="openDetail('${p.id}')">Ver mais</button>
+    </div>
+  </div>`;
+}
+
+// ── FILTER TOGGLE ──────────────────────────────────────────────────────
+function toggleFilters() {
+  const panel = document.getElementById('filtersPanel');
+  const arrow = document.getElementById('filterArrow');
+  const isOpen = panel.classList.toggle('open');
+  arrow.classList.toggle('open', isOpen);
+}
+
+// ── MOBILE MENU ────────────────────────────────────────────────────────
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── MODALS ─────────────────────────────────────────────────────────────
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  ['loginOverlay','adminOverlay','detailOverlay'].forEach(id => {
+    const el = document.getElementById(id);
+    if (e.target === el) el.classList.remove('open');
+  });
+});
+
+// ── ADMIN LOGIN ────────────────────────────────────────────────────────
+function openAdminLogin() {
+  document.getElementById('adminPass').value = '';
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('loginOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('adminPass').focus(), 100);
+}
+function doLogin() {
+  const input  = document.getElementById('adminPass').value;
+  const stored = localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_PASS;
+  if (input === stored) {
+    closeModal('loginOverlay');
+    openAdminPanel();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+function openAdminPanel() {
+  renderAdminList();
+  renderStatesPanel();
+  document.getElementById('adminOverlay').classList.add('open');
+  switchAdminTab('list', document.querySelectorAll('.admin-tab')[0]);
+}
+
+function sendPasswordRecovery() {
+  const currentPass = localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_PASS;
+  const recipients  = [
+    'gustavorangel@linkrealty.consulting',
+    'luana@linkrealty.consulting',
+    'cristhiangodoy@linkrealty.consulting',
+  ];
+  const subject = encodeURIComponent('Link Realty — Recuperação de Senha ADM');
+  const body    = encodeURIComponent(
+    `Olá,\n\nFoi solicitada a recuperação da senha do Painel Administrativo de Imóveis.\n\nSenha atual: ${currentPass}\n\nCaso não tenha solicitado, ignore este e-mail.\n\nLink Realty Consulting`
+  );
+  const to = recipients.join(',');
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+
+  const msg = document.getElementById('recoveryMsg');
+  msg.style.display = 'block';
+  msg.textContent   = '✅ Seu cliente de e-mail será aberto para envio da senha de recuperação.';
+}
+
+// ── ADMIN TABS ─────────────────────────────────────────────────────────
+function switchAdminTab(tab, btn) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['list','add','states','settings'].forEach(t => {
+    document.getElementById('adminTab-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  if (tab === 'list')   renderAdminList();
+  if (tab === 'states') renderStatesPanel();
+  if (tab === 'add')    renderPhotoGrid();
+}
+
+// ── ADMIN LIST ─────────────────────────────────────────────────────────
+function renderAdminList() {
+  const cont = document.getElementById('adminPropList');
+  if (properties.length === 0) {
+    cont.innerHTML = '<div class="admin-empty"><div class="admin-empty-icon">🏘️</div>Nenhum imóvel cadastrado.<br>Use a aba <strong>Novo imóvel</strong> para começar.</div>';
+    return;
+  }
+  const statusClass = s => s === 'SOLD' ? 'sold' : s === 'Pending' ? 'pending' : 'for-sale';
+  const statusLabel = s => s === 'SOLD' ? 'Vendido' : s === 'Pending' ? 'Pendente' : 'À venda';
+  const details = p => {
+    const parts = [];
+    if (p.beds)  parts.push(p.beds + ' qts');
+    if (p.baths) parts.push(p.baths + ' ban');
+    if (p.area)  parts.push(Number(p.area).toLocaleString('en-US') + ' sqft');
+    if (p.city)  parts.push(p.city + (p.state ? ', ' + p.state : ''));
+    return parts.join(' · ');
+  };
+  cont.innerHTML = properties.map(p => `
+    <div class="admin-prop-item">
+      ${p.images && p.images[0]
+        ? `<img class="admin-prop-thumb" src="${p.images[0]}" alt="" onerror="this.style.display='none'" />`
+        : `<div class="admin-prop-thumb" style="display:flex;align-items:center;justify-content:center;font-size:26px;background:#f0f2f5">🏠</div>`}
+      <div class="admin-prop-info">
+        <strong>${p.title}</strong>
+        <div class="admin-prop-meta">
+          <span class="admin-prop-price">$${Number(p.price).toLocaleString('en-US')}</span>
+          ${details(p) ? `<span class="admin-prop-detail">${details(p)}</span>` : ''}
+          <span class="admin-prop-status ${statusClass(p.status)}">${statusLabel(p.status)}</span>
+          ${p.ownerFinance ? '<span class="admin-prop-status" style="background:#e8f4fd;color:#1565c0">Owner Finance</span>' : ''}
+        </div>
+      </div>
+      <div class="admin-prop-actions">
+        <button class="icon-btn" onclick="editProperty('${p.id}')" title="Editar">✏️ Editar</button>
+        <button class="icon-btn del" onclick="deleteProperty('${p.id}')" title="Excluir">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+// ── ADD / EDIT / DELETE ────────────────────────────────────────────────
+function populateAdminStateSelect() {
+  const sel = document.getElementById('fState');
+  sel.innerHTML = '';
+  ALL_US_STATES.forEach(s => {
+    sel.appendChild(new Option(`${s.code} — ${s.name}`, s.code));
+  });
+  sel.value = 'FL';
+}
+
+function onAdminStateChange() { /* reserved for future auto-fill logic */ }
+
+function saveProperty() {
+  const title    = document.getElementById('fTitle').value.trim();
+  const price    = parseFloat(document.getElementById('fPrice').value);
+  const location = document.getElementById('fLocation').value.trim();
+  const state    = document.getElementById('fState').value;
+  const city     = document.getElementById('fCity').value.trim();
+
+  const missing = [];
+  if (!title)    missing.push('Título');
+  if (!city)     missing.push('Cidade');
+  if (!location) missing.push('Endereço');
+  if (!price)    missing.push('Preço');
+  if (missing.length > 0) {
+    showNotif('⚠️ Preencha: ' + missing.join(', ') + '.');
+    // Highlight the first missing field
+    const idMap = { 'Título':'fTitle','Cidade':'fCity','Endereço':'fLocation','Preço':'fPrice' };
+    const firstEl = document.getElementById(idMap[missing[0]]);
+    if (firstEl) { firstEl.focus(); firstEl.style.borderColor = '#e53935'; setTimeout(() => firstEl.style.borderColor = '', 2000); }
+    return;
+  }
+
+  const imgs = [...photoList];
+
+  const yearVal  = parseInt(document.getElementById('fYear').value)   || null;
+  const acresVal = parseFloat(document.getElementById('fAcres').value) || null;
+
+  const prop = {
+    id:        editingId || 'p_' + Date.now(),
+    title, state, city,
+    type:      document.getElementById('fType').value,
+    price, status: document.getElementById('fStatus').value,
+    year:      yearVal,
+    location,
+    beds:      parseFloat(document.getElementById('fBeds').value)   || 0,
+    baths:     parseFloat(document.getElementById('fBaths').value)  || 0,
+    area:      parseFloat(document.getElementById('fArea').value)   || 0,
+    acres:     acresVal,
+    garage:    parseFloat(document.getElementById('fGarage').value) || 0,
+    images:    imgs,
+    photoFit:  photoFit,
+    desc:      document.getElementById('fDesc').value.trim(),
+    whatsapp:  document.getElementById('fWhatsapp').value.trim(),
+    email:     document.getElementById('fEmail').value.trim(),
+    ownerFinance: document.getElementById('fOwnerFinance').checked,
+    ofEntrada:    parseFloat(document.getElementById('fOFEntrada').value)   || null,
+    ofPrestacao:  parseFloat(document.getElementById('fOFPrestacao').value) || null,
+    ofParcelas:   parseInt(document.getElementById('fOFParcelas').value)    || null,
+    ofCashPrice:  parseFloat(document.getElementById('fOFCashPrice').value) || null,
+    createdAt: editingId
+      ? (properties.find(p=>p.id===editingId)?.createdAt || Date.now())
+      : Date.now()
+  };
+
+  if (editingId) {
+    const idx = properties.findIndex(p => p.id === editingId);
+    if (idx > -1) properties[idx] = prop;
+    showNotif('✅ Imóvel atualizado!');
+  } else {
+    properties.unshift(prop);
+    showNotif('✅ Imóvel adicionado!');
+  }
+
+  saveToStorage();
+  renderGrid();
+  populateCityFilter(document.getElementById('filterState').value);
+  clearForm();
+  switchAdminTab('list', document.querySelectorAll('.admin-tab')[0]);
+}
+
+function editProperty(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  document.getElementById('editId').value   = id;
+  document.getElementById('fTitle').value   = p.title;
+  document.getElementById('fType').value    = p.type;
+  document.getElementById('fState').value   = p.state || 'FL';
+  document.getElementById('fCity').value    = p.city || '';
+  document.getElementById('fPrice').value   = p.price;
+  document.getElementById('fStatus').value  = p.status;
+  document.getElementById('fLocation').value= p.location;
+  document.getElementById('fYear').value    = p.year   || '';
+  document.getElementById('fBeds').value    = p.beds   || '';
+  document.getElementById('fBaths').value   = p.baths  || '';
+  document.getElementById('fArea').value    = p.area   || '';
+  document.getElementById('fAcres').value   = p.acres  || '';
+  document.getElementById('fGarage').value  = p.garage || '';
+  // Load photos
+  photoList = [...(p.images || [])];
+  photoFit  = p.photoFit || 'cover';
+  selectFit(photoFit);
+  renderPhotoGrid();
+  document.getElementById('fDesc').value    = p.desc   || '';
+  document.getElementById('fWhatsapp').value= p.whatsapp || '';
+  document.getElementById('fEmail').value   = p.email  || '';
+  // Owner Finance
+  const ofCb = document.getElementById('fOwnerFinance');
+  ofCb.checked = !!p.ownerFinance;
+  toggleOFFields(ofCb);
+  document.getElementById('fOFEntrada').value   = p.ofEntrada   || '';
+  document.getElementById('fOFPrestacao').value = p.ofPrestacao || '';
+  document.getElementById('fOFParcelas').value  = p.ofParcelas  || '';
+  document.getElementById('fOFCashPrice').value = p.ofCashPrice || '';
+  document.getElementById('formFields').style.display = 'block';
+  switchAdminTab('add', document.querySelectorAll('.admin-tab')[1]);
+}
+
+function deleteProperty(id) {
+  if (!confirm('Excluir este imóvel?')) return;
+  properties = properties.filter(p => p.id !== id);
+  saveToStorage();
+  renderGrid();
+  renderAdminList();
+  populateCityFilter(document.getElementById('filterState').value);
+  showNotif('🗑️ Imóvel removido.');
+}
+
+function toggleOFFields(cb) {
+  const ofFields  = document.getElementById('ofFields');
+  const ofRow     = cb.closest('.of-switch-row') || cb.parentElement.parentElement;
+  const isChecked = cb.checked;
+
+  // Show/hide the OF fields block
+  ofFields.style.display = isChecked ? 'block' : 'none';
+
+  // Green highlight on the toggle row and fields container
+  if (isChecked) {
+    ofRow.classList.add('of-active-highlight');
+    ofFields.classList.add('of-fields-active');
+  } else {
+    ofRow.classList.remove('of-active-highlight');
+    ofFields.classList.remove('of-fields-active');
+  }
+}
+
+function clearForm() {
+  editingId = null;
+  document.getElementById('editId').value = '';
+  ['fTitle','fCity','fPrice','fYear','fLocation','fBeds','fBaths','fArea','fAcres','fGarage','fDesc','fWhatsapp','fEmail',
+   'fOFEntrada','fOFPrestacao','fOFParcelas','fOFCashPrice']
+    .forEach(id => { document.getElementById(id).value = ''; });
+  const ofCb = document.getElementById('fOwnerFinance');
+  ofCb.checked = false;
+  toggleOFFields(ofCb);
+  document.getElementById('fType').selectedIndex   = 0;
+  document.getElementById('fStatus').selectedIndex = 0;
+  document.getElementById('fState').value = 'FL';
+  // Reset photo manager
+  photoList = [];
+  photoFit  = 'cover';
+  selectFit('cover');
+  renderPhotoGrid();
+  document.getElementById('photoUrlInput').value = '';
+}
+
+// ── PHOTO MANAGER ──────────────────────────────────────────────────────
+let photoList = []; // array of URL strings for current form
+let photoFit  = 'cover';
+
+// Convert Google Drive share links → direct-view URLs
+function convertGDriveUrl(url) {
+  // https://drive.google.com/file/d/FILE_ID/view?... → direct
+  const m1 = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1) return `https://drive.google.com/uc?export=view&id=${m1[1]}`;
+  // https://drive.google.com/open?id=FILE_ID
+  const m2 = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+  if (m2) return `https://drive.google.com/uc?export=view&id=${m2[1]}`;
+  return url; // not a Drive link, return as-is
+}
+
+function addPhotoUrl() {
+  const input = document.getElementById('photoUrlInput');
+  const val   = input.value.trim();
+  if (!val) return;
+  // Support multi-line paste (from bookmarklet or any source); also comma-separated
+  const lines = val.split(/[\n\r,]+/)
+    .map(u => u.trim())
+    .filter(u => u.startsWith('http'))
+    .map(convertGDriveUrl);
+  if (lines.length === 0) { showNotif('⚠️ Cole uma URL válida começando com http'); return; }
+  let added = 0;
+  lines.forEach(url => {
+    if (!photoList.includes(url)) { photoList.push(url); added++; }
+  });
+  input.value = '';
+  renderPhotoGrid();
+  if (lines.length > 1) {
+    showNotif(added > 0 ? `✅ ${added} foto(s) adicionada(s)!` : '⚠️ Todas as fotos já estavam na lista.');
+  } else if (added === 0) {
+    showNotif('⚠️ Essa foto já foi adicionada.');
+  }
+}
+
+// Handle local file upload from PC/mobile
+function handlePhotoFileUpload(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  showNotif(`📂 Carregando ${files.length} foto(s)...`);
+  let loaded = 0;
+  files.forEach(file => {
+    if (!file.type.startsWith('image/')) { loaded++; return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      const dataUrl = e.target.result;
+      if (dataUrl && !photoList.includes(dataUrl)) {
+        photoList.push(dataUrl);
+      }
+      loaded++;
+      if (loaded === files.length) {
+        renderPhotoGrid();
+        showNotif(`✅ ${files.length} foto(s) carregada(s) do PC!`);
+      }
+    };
+    reader.onerror = () => { loaded++; };
+    reader.readAsDataURL(file);
+  });
+  // Reset input so same file can be re-selected if needed
+  input.value = '';
+}
+
+function removePhoto(idx) {
+  photoList.splice(idx, 1);
+  renderPhotoGrid();
+}
+
+function movePhoto(idx, dir) {
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= photoList.length) return;
+  [photoList[idx], photoList[newIdx]] = [photoList[newIdx], photoList[idx]];
+  renderPhotoGrid();
+}
+
+function selectFit(val) {
+  photoFit = val;
+  ['cover','contain','center'].forEach(f => {
+    document.getElementById('fit' + f.charAt(0).toUpperCase() + f.slice(1))
+      .classList.toggle('selected', f === val);
+  });
+  // Update all photo thumbs in-place without full re-render
+  document.querySelectorAll('#photoGrid .photo-thumb img').forEach(img => {
+    img.style.objectFit = val;
+  });
+}
+
+function renderPhotoGrid() {
+  const grid = document.getElementById('photoGrid');
+  const addTile = `<div class="photo-add-tile" onclick="document.getElementById('photoFileInput').click()" title="Adicionar fotos do PC">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span>+ Foto</span>
+  </div>`;
+  if (photoList.length === 0) {
+    grid.innerHTML = addTile;
+    initPhotoGridDrop();
+    return;
+  }
+  grid.innerHTML = photoList.map((url, i) => `
+    <div class="photo-thumb ${i === 0 ? 'main-photo' : ''}"
+         draggable="true"
+         data-idx="${i}"
+         ondragstart="pgDragStart(event,${i})"
+         ondragover="pgDragOver(event,${i})"
+         ondrop="pgDrop(event,${i})"
+         ondragend="pgDragEnd(event)"
+         onclick="adminPreviewPhoto(${i})"
+         title="Clique para ampliar • Arraste para reordenar">
+      <img src="${url}" alt="Foto ${i+1}" style="object-fit:${photoFit}"
+           onerror="this.parentElement.style.background='#f5c6c6';this.style.display='none'" />
+      <div class="photo-thumb-overlay" onclick="event.stopPropagation()">
+        <span class="photo-main-badge">${i===0?'Capa':''}</span>
+        <div class="photo-thumb-actions">
+          <button class="photo-act-btn" onclick="event.stopPropagation();openPhotoEditor(${i})" title="Editar foto" style="font-size:13px">✏️</button>
+          <button class="photo-act-btn" onclick="event.stopPropagation();removePhoto(${i})" title="Remover" style="color:#c0392b">✕</button>
+        </div>
+      </div>
+    </div>`).join('') + addTile;
+  initPhotoGridDrop();
+}
+
+// ── GRID DRAG-TO-REORDER ───────────────────────────────────────────────
+let _pgDragSrc = -1;
+function pgDragStart(e, i) {
+  _pgDragSrc = i;
+  e.dataTransfer.effectAllowed = 'move';
+  e.currentTarget.classList.add('is-dragging');
+}
+function pgDragOver(e, i) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  // Highlight drop target
+  document.querySelectorAll('#photoGrid .photo-thumb').forEach((el,j) => {
+    el.classList.toggle('drag-target', j === i && j !== _pgDragSrc);
+  });
+}
+function pgDrop(e, i) {
+  e.preventDefault();
+  e.stopPropagation();
+  if (_pgDragSrc === -1 || _pgDragSrc === i) { pgDragEnd(e); return; }
+  // Reorder
+  const moved = photoList.splice(_pgDragSrc, 1)[0];
+  photoList.splice(i, 0, moved);
+  _pgDragSrc = -1;
+  renderPhotoGrid();
+}
+function pgDragEnd(e) {
+  _pgDragSrc = -1;
+  document.querySelectorAll('#photoGrid .photo-thumb').forEach(el => {
+    el.classList.remove('is-dragging','drag-target');
+  });
+}
+
+// Admin preview: open existing lightbox with photoList
+function adminPreviewPhoto(idx) {
+  lbImages = [...photoList];
+  lbIdx    = idx;
+  lbFit    = photoFit;
+  renderLightbox();
+  document.getElementById('lbOverlay').classList.add('open');
+}
+
+// Drag-and-drop + URL-paste handler for the photo grid
+function initPhotoGridDrop() {
+  const grid = document.getElementById('photoGrid');
+  grid.ondragover = e => { e.preventDefault(); grid.classList.add('drop-active'); };
+  grid.ondragleave = () => grid.classList.remove('drop-active');
+  grid.ondrop = async e => {
+    e.preventDefault();
+    grid.classList.remove('drop-active');
+    // Files dragged from desktop/file manager
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      const fakeInput = { files: e.dataTransfer.files };
+      await handlePhotoFileUpload(fakeInput);
+      return;
+    }
+    // Image URL dragged from browser (e.g. right-click drag from Zillow)
+    const uriList = e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text/plain') || '';
+    const urls = uriList.split(/[\r\n]+/).map(u => u.trim()).filter(u => u.startsWith('http'));
+    if (urls.length > 0) {
+      showNotif(`Adicionando ${urls.length} foto${urls.length!==1?'s':''}…`);
+      const mirrored = await mirrorPhotosBatch(urls, () => {});
+      mirrored.forEach(u => { if (!photoList.includes(u)) photoList.push(u); });
+      renderPhotoGrid();
+    }
+  };
+}
+
+// Add a single photo from URL (called by the URL input)
+async function addPhotoFromUrl() {
+  const inp = document.getElementById('photoUrlInput');
+  const raw = inp.value.trim();
+  if (!raw) return;
+  inp.value = '';
+  const urls = raw.split(/[\s,\n]+/).map(u => u.trim()).filter(u => u.startsWith('http'));
+  if (!urls.length) { showNotif('⚠️ URL inválido.'); return; }
+  showNotif(`Adicionando ${urls.length} foto${urls.length!==1?'s':''}…`);
+  const mirrored = await mirrorPhotosBatch(urls, () => {});
+  mirrored.forEach(u => { if (!photoList.includes(u)) photoList.push(u); });
+  renderPhotoGrid();
+}
+
+// ── STATES PANEL ───────────────────────────────────────────────────────
+function renderStatesPanel() {
+  const grid = document.getElementById('activeStatesGrid');
+
+  grid.innerHTML = activeStates.map(code => {
+    const st = ALL_US_STATES.find(s => s.code === code);
+    return `
+      <div class="state-chip enabled">
+        <div>
+          <span class="state-chip-code">${code}</span>
+          <span class="state-chip-name">${st ? st.name : ''}</span>
+        </div>
+        <button class="state-remove" onclick="removeState('${code}')" title="Remover">✕</button>
+      </div>`;
+  }).join('');
+
+  // Populate "add state" dropdown (only states not already active)
+  const addSel = document.getElementById('stateToAdd');
+  addSel.innerHTML = '<option value="">— Selecione um estado —</option>';
+  ALL_US_STATES
+    .filter(s => !activeStates.includes(s.code))
+    .forEach(s => addSel.appendChild(new Option(`${s.code} — ${s.name}`, s.code)));
+}
+
+function addState() {
+  const code = document.getElementById('stateToAdd').value;
+  if (!code) { showNotif('⚠️ Selecione um estado para adicionar.'); return; }
+  if (activeStates.includes(code)) return;
+  activeStates.push(code);
+  saveStatesToStorage();
+  populateStateFilter();
+  renderStatesPanel();
+  showNotif(`✅ Estado ${code} adicionado ao filtro dos clientes.`);
+}
+
+function removeState(code) {
+  activeStates = activeStates.filter(s => s !== code);
+  saveStatesToStorage();
+  populateStateFilter();
+  renderStatesPanel();
+  showNotif(`🗑️ Estado ${code} removido do filtro.`);
+}
+
+// ── DETAIL GALLERY ─────────────────────────────────────────────────────
+function buildGallery(p) {
+  const imgs = (p.images && p.images.length > 0) ? p.images : [];
+  const fit  = p.photoFit || 'cover';
+
+  if (imgs.length === 0) {
+    return `<div style="height:280px;background:#eee;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:48px;color:#ccc;margin-bottom:20px">🏠</div>`;
+  }
+
+  if (imgs.length === 1) {
+    return `
+      <div class="detail-gallery single" onclick="openLightbox('${p.id}',0)">
+        <div class="detail-gallery-main">
+          <img src="${imgs[0]}" alt="${p.title}" style="object-fit:${fit}" />
+          <div class="detail-gallery-expand">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            Ver foto
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // 2+ photos — main left + thumbnail column right
+  const THUMB_MAX = 4;
+  const thumbsToShow = imgs.slice(1, THUMB_MAX + 1);
+  const extra = imgs.length - THUMB_MAX - 1; // how many hidden after shown thumbs
+
+  const thumbsHtml = thumbsToShow.map((src, i) => {
+    const absIdx = i + 1;
+    const isLastThumb = (i === thumbsToShow.length - 1);
+    const showMore = isLastThumb && extra > 0;
+    return `
+      <div class="detail-thumb" onclick="openLightbox('${p.id}',${absIdx})">
+        <img src="${src}" alt="" style="object-fit:${fit}" />
+        ${showMore ? `<div class="detail-thumb-more">+${extra + 1}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="detail-gallery multi">
+      <div class="detail-gallery-main" onclick="openLightbox('${p.id}',0)">
+        <img src="${imgs[0]}" alt="${p.title}" style="object-fit:${fit}" />
+        <div class="detail-gallery-expand">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          ${imgs.length} fotos
+        </div>
+      </div>
+      <div class="detail-gallery-thumbs">${thumbsHtml}</div>
+    </div>`;
+}
+
+// ── DETAIL MODAL ───────────────────────────────────────────────────────
+function openDetail(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+  const fmt    = n => '$' + Number(n).toLocaleString('en-US');
+  const waMsg  = encodeURIComponent(`Olá! Tenho interesse no imóvel: ${p.title}`);
+  const waLink = p.whatsapp
+    ? `https://wa.me/${p.whatsapp.replace(/\D/g,'')}?text=${waMsg}`
+    : `https://wa.me/?text=${waMsg}`;
+  const stInfo = ALL_US_STATES.find(s => s.code === p.state);
+
+  const hasOF = p.ownerFinance && (p.ofEntrada || p.ofPrestacao);
+  const ofSection = hasOF ? `
+    <div class="detail-of-box">
+      <div class="detail-of-header">
+        <span class="detail-of-badge">💰 Owner Finance</span>
+        <span class="detail-of-title">Financiamento Próprio Disponível</span>
+      </div>
+      <div class="detail-of-grid">
+        ${p.ofEntrada   ? `<div class="detail-of-item"><span class="detail-of-label">Entrada</span><span class="detail-of-val">${fmt(p.ofEntrada)}</span><span class="detail-of-sub">down payment</span></div>` : ''}
+        ${p.ofPrestacao ? `<div class="detail-of-item"><span class="detail-of-label">Parcela/mês</span><span class="detail-of-val">${fmt(p.ofPrestacao)}</span><span class="detail-of-sub">mensalmente</span></div>` : ''}
+        ${p.ofParcelas  ? `<div class="detail-of-item"><span class="detail-of-label">Prazo</span><span class="detail-of-val">${p.ofParcelas}<span style="font-size:14px;font-weight:600">×</span></span><span class="detail-of-sub">meses</span></div>` : ''}
+      </div>
+      <div class="detail-of-cash">
+        <span class="detail-of-cash-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Ou à Vista (Cash):
+        </span>
+        <strong>${fmt(p.ofCashPrice || p.price)}</strong>
+      </div>
+    </div>` : '';
+
+  const priceDisplay = hasOF
+    ? '' // pricing is shown in the ofSection box above — no duplicate price needed
+    : `<div class="detail-price">${fmt(p.price)}</div>`;
+
+  document.getElementById('detailTitle').textContent = p.title;
+  document.getElementById('detailBody').innerHTML = `
+    ${buildGallery(p)}
+    <div class="detail-info">
+      ${ofSection}
+      ${priceDisplay}
+      <div class="detail-title">${p.title}</div>
+      <div class="detail-state-city">
+        ${p.state ? `<span class="detail-tag state">📍 ${p.state}${stInfo ? ' — ' + stInfo.name : ''}</span>` : ''}
+        ${p.city  ? `<span class="detail-tag city">🏙️ ${p.city}</span>` : ''}
+        ${p.year  ? `<span class="detail-tag" style="background:#f5f5f5;color:#555">Built ${p.year}</span>` : ''}
+        <span class="detail-tag" style="background:${p.status==='SOLD'?'#fce4ec':p.status==='Pending'?'#fff3e0':'#e8f5e9'};color:${p.status==='SOLD'?'#880e4f':p.status==='Pending'?'#e65100':'#1b5e20'};font-weight:700">${p.status}</span>
+      </div>
+      <div class="detail-location">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        ${p.location}
+      </div>
+      <div class="detail-feats">
+        ${p.beds   > 0 ? `<span class="detail-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 14h20"/><path d="M6 14v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg><strong>${p.beds}</strong> quarto${p.beds!==1?'s':''}</span>` : ''}
+        ${p.baths  > 0 ? `<span class="detail-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/></svg><strong>${p.baths}</strong> banheiro${p.baths!==1?'s':''}</span>` : ''}
+        ${(p.area > 0 || p.acres > 0) ? `<span class="detail-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg><strong>${areaStr(p)}</strong></span>` : ''}
+        ${p.garage > 0 ? `<span class="detail-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><strong>${p.garage}</strong> garagem</span>` : ''}
+      </div>
+      ${p.desc ? `<div class="detail-desc">${p.desc}</div>` : ''}
+      <div class="detail-cta">
+        <a class="btn-whatsapp" href="${waLink}" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+        ${p.email ? `<a class="btn-email" href="mailto:${p.email}?subject=Interesse no imóvel: ${encodeURIComponent(p.title)}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          E-mail
+        </a>` : ''}
+      </div>
+    </div>`;
+
+  document.getElementById('detailOverlay').classList.add('open');
+}
+
+// ── LIGHTBOX ───────────────────────────────────────────────────────────
+let lbImages = [];
+let lbIdx    = 0;
+let lbFit    = 'cover';
+
+function openLightbox(propId, startIdx) {
+  const p = properties.find(x => x.id === propId);
+  if (!p || !p.images || p.images.length === 0) return;
+  lbImages = p.images;
+  lbIdx    = startIdx;
+  lbFit    = p.photoFit || 'cover';
+  renderLightbox();
+  document.getElementById('lbOverlay').classList.add('open');
+}
+
+function renderLightbox() {
+  const img = document.getElementById('lbImg');
+  img.src = lbImages[lbIdx];
+  img.style.objectFit = lbFit;
+
+  document.getElementById('lbCounter').textContent = `${lbIdx + 1} / ${lbImages.length}`;
+
+  // Rebuild thumbnails
+  document.getElementById('lbThumbs').innerHTML = lbImages.map((src, i) => `
+    <div class="lb-thumb ${i === lbIdx ? 'active' : ''}" onclick="setLbIdx(${i})">
+      <img src="${src}" alt="" />
+    </div>`).join('');
+
+  // Scroll active thumb into view
+  const active = document.querySelector('.lb-thumb.active');
+  if (active) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+
+  const multi = lbImages.length > 1;
+  document.getElementById('lbPrev').style.visibility = multi ? 'visible' : 'hidden';
+  document.getElementById('lbNext').style.visibility = multi ? 'visible' : 'hidden';
+}
+
+function lightboxNav(dir) {
+  lbIdx = (lbIdx + dir + lbImages.length) % lbImages.length;
+  renderLightbox();
+}
+
+function setLbIdx(idx) {
+  lbIdx = idx;
+  renderLightbox();
+}
+
+function closeLightbox() {
+  document.getElementById('lbOverlay').classList.remove('open');
+}
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown', function(e) {
+  const lb = document.getElementById('lbOverlay');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'ArrowLeft')  lightboxNav(-1);
+  if (e.key === 'ArrowRight') lightboxNav(1);
+  if (e.key === 'Escape')     closeLightbox();
+});
+
+// Click outside image to close lightbox
+document.getElementById('lbOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+// ── PHOTO EDITOR ───────────────────────────────────────────────────────
+/*
+  State:
+    peIdx        – index in photoList being edited
+    peImg        – the original HTMLImageElement
+    peRotDeg     – cumulative rotation (0, 90, 180, 270)
+    peFlipH/V    – boolean flip states
+    peBright     – -100..100 (brightness offset)
+    peContrast   – -100..100
+    peSat        – -100..100 (saturation offset, 0 = normal)
+    peWarm       – -100..100 (colour temperature offset)
+    peCropTab    – bool: crop tab active?
+    peCropRect   – { x, y, w, h } in canvas-display coords (null = no selection)
+    peCropRatio  – { w, h } or null (free crop)
+    _peCropStart – mouse down point
+    _peCropDragging – bool
+*/
+let peIdx      = -1;
+let peImg      = null;
+let peRotDeg   = 0;
+let peFlipH    = false;
+let peFlipV    = false;
+let peBright   = 0;
+let peContrast = 0;
+let peSat      = 0;
+let peWarm     = 0;
+let peCropTab  = false;
+let peCropRect = null;
+let peCropRatio = null;
+let _peCropStart = null;
+let _peCropDragging = false;
+
+function openPhotoEditor(idx) {
+  peIdx = idx;
+  peRotDeg  = 0; peFlipH = false; peFlipV = false;
+  peBright  = 0; peContrast = 0; peSat = 0; peWarm = 0;
+  peCropTab = false; peCropRect = null; peCropRatio = null;
+
+  // Reset UI controls
+  ['peBright','peContrast','peSat','peWarm'].forEach(id => {
+    document.getElementById(id).value = 0;
+  });
+  ['peBrightVal','peContrastVal','peSatVal','peWarmVal'].forEach(id => {
+    document.getElementById(id).textContent = '0';
+  });
+  document.getElementById('peFlipH').classList.remove('on');
+  document.getElementById('peFlipV').classList.remove('on');
+  document.getElementById('peIdxBadge').textContent = `Foto ${idx + 1}`;
+  document.getElementById('peFtrInfo').textContent  = 'Edite e clique em Salvar.';
+
+  peSetTab('adjust');
+  peRegisterCropEvents();
+
+  // Sync fit buttons to current global photoFit
+  ['cover','contain','center'].forEach(f => {
+    const btn = document.getElementById('peFit' + f.charAt(0).toUpperCase() + f.slice(1));
+    if (btn) btn.classList.toggle('on', f === photoFit);
+  });
+
+  // Open overlay FIRST so canvas area has real dimensions, then load image
+  document.getElementById('peOverlay').classList.add('open');
+
+  const src = photoList[idx];
+  const img = new Image();
+  img.onload = () => { peImg = img; peRenderCanvas(); };
+  img.onerror = () => {
+    // Retry without crossOrigin (external URLs without CORS headers)
+    if (img.crossOrigin) {
+      const img2 = new Image();
+      img2.onload = () => { peImg = img2; peRenderCanvas(); };
+      img2.onerror = () => { showNotif('⚠️ Não foi possível carregar a foto para edição.'); closePhotoEditor(); };
+      img2.src = src;
+    } else {
+      showNotif('⚠️ Não foi possível carregar a foto para edição.');
+      closePhotoEditor();
+    }
+  };
+  // Only set crossOrigin for external URLs (not data URLs)
+  if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
+  img.src = src;
+}
+
+function closePhotoEditor() {
+  document.getElementById('peOverlay').classList.remove('open');
+  peImg = null;
+  peCropRect = null;
+  _peCropDragging = false;
+}
+
+function peSetTab(tab) {
+  peCropTab = tab === 'crop';
+  document.getElementById('peTabAdjust').classList.toggle('on', !peCropTab);
+  document.getElementById('peTabCrop').classList.toggle('on', peCropTab);
+  document.getElementById('peAdjPanel').style.display  = peCropTab ? 'none' : '';
+  document.getElementById('peCropPanel').style.display = peCropTab ? ''     : 'none';
+  const cc = document.getElementById('peCropCanvas');
+  cc.style.display = peCropTab ? '' : 'none';
+  // Toggle crosshair cursor on main canvas
+  const mc = document.getElementById('peCanvas');
+  if (mc) mc.classList.toggle('pe-crop-mode', peCropTab);
+  if (!peCropTab) { peCropRect = null; pePaintCropOverlay(); }
+  peRenderCanvas();
+}
+
+// ---- Main canvas render ----
+function peRenderCanvas() {
+  if (!peImg) return;
+  const canvas = document.getElementById('peCanvas');
+  const area   = document.getElementById('peCanvasArea');
+
+  // Compute natural size after rotation
+  const rotated = (peRotDeg === 90 || peRotDeg === 270);
+  const srcW = rotated ? peImg.naturalHeight : peImg.naturalWidth;
+  const srcH = rotated ? peImg.naturalWidth  : peImg.naturalHeight;
+
+  // Scale to fit the canvas area (leaving some padding)
+  const areaW = area.clientWidth  - 32;
+  const areaH = area.clientHeight - 32;
+  const scale = Math.min(1, areaW / srcW, areaH / srcH);
+  const dW = Math.round(srcW * scale);
+  const dH = Math.round(srcH * scale);
+
+  canvas.width  = dW;
+  canvas.height = dH;
+
+  const ctx = canvas.getContext('2d');
+
+  // Build CSS filter string
+  const br  = 1 + peBright   / 100;            // 0..2
+  const co  = 1 + peContrast / 100;            // 0..2
+  const sat = 1 + peSat      / 100;            // 0..2
+  // Warmth: shift hue slightly + tweak sepia-like
+  const wu  = peWarm >= 0
+    ? `sepia(${peWarm / 100 * 30}%)`           // warm ↑ yellow
+    : `hue-rotate(${-peWarm * 0.6}deg)`;       // cool ↑ blue
+
+  ctx.filter = `brightness(${br}) contrast(${co}) saturate(${sat}) ${wu}`;
+
+  // Apply transforms
+  ctx.save();
+  ctx.translate(dW / 2, dH / 2);
+  ctx.rotate((peRotDeg * Math.PI) / 180);
+  if (peFlipH) ctx.scale(-1, 1);
+  if (peFlipV) ctx.scale(1, -1);
+
+  const drawW = rotated ? dH : dW;
+  const drawH = rotated ? dW : dH;
+  ctx.drawImage(peImg, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
+
+  // Sync crop overlay canvas size and position it exactly on top of the main canvas
+  const cc = document.getElementById('peCropCanvas');
+  cc.width  = dW;
+  cc.height = dH;
+  cc.style.width  = dW + 'px';
+  cc.style.height = dH + 'px';
+  // Position overlay to match the main canvas exactly (canvas is flex-centered in the area)
+  const cr = canvas.getBoundingClientRect();
+  const ar = area.getBoundingClientRect();
+  cc.style.left = (cr.left - ar.left) + 'px';
+  cc.style.top  = (cr.top  - ar.top ) + 'px';
+  pePaintCropOverlay();
+}
+
+// ---- Sliders / rotate / flip ----
+function peUpdate(which) {
+  const vMap = { bright:'peBright', contrast:'peContrast', sat:'peSat', warm:'peWarm' };
+  const iMap = { bright:'peBrightVal', contrast:'peContrastVal', sat:'peSatVal', warm:'peWarmVal' };
+  const sMap = { bright:'peBright', contrast:'peContrast', sat:'peSat', warm:'peWarm' };
+
+  const val = parseInt(document.getElementById(sMap[which]).value, 10);
+  document.getElementById(iMap[which]).textContent = (val > 0 ? '+' : '') + val;
+
+  if (which === 'bright')   peBright   = val;
+  if (which === 'contrast') peContrast = val;
+  if (which === 'sat')      peSat      = val;
+  if (which === 'warm')     peWarm     = val;
+
+  peRenderCanvas();
+}
+
+function peRotate(deg) {
+  peRotDeg = ((peRotDeg + deg) % 360 + 360) % 360;
+  peCropRect = null;
+  peRenderCanvas();
+  pePaintCropOverlay();
+}
+
+function peToggleFlip(axis) {
+  if (axis === 'h') { peFlipH = !peFlipH; document.getElementById('peFlipH').classList.toggle('on', peFlipH); }
+  else              { peFlipV = !peFlipV; document.getElementById('peFlipV').classList.toggle('on', peFlipV); }
+  peCropRect = null;
+  peRenderCanvas();
+  pePaintCropOverlay();
+}
+
+function peResetFilters() {
+  peBright = peContrast = peSat = peWarm = 0;
+  ['peBright','peContrast','peSat','peWarm'].forEach(id => document.getElementById(id).value = 0);
+  ['peBrightVal','peContrastVal','peSatVal','peWarmVal'].forEach(id => document.getElementById(id).textContent = '0');
+  peRenderCanvas();
+}
+
+// ---- Crop ----
+function peSetCropRatio(w, h) {
+  peCropRatio = (w === 0 && h === 0) ? null : { w, h };
+  peCropRect  = null;
+  // Highlight the active ratio button
+  document.querySelectorAll('#peCropPanel .pebtn').forEach(b => b.classList.remove('on'));
+  event.target.classList.add('on');
+  pePaintCropOverlay();
+}
+
+function peClearCrop() {
+  peCropRect = null;
+  pePaintCropOverlay();
+}
+
+function peSelectFit(val) {
+  photoFit = val;
+  // Highlight selected button in editor
+  ['cover','contain','center'].forEach(f => {
+    const btn = document.getElementById('peFit' + f.charAt(0).toUpperCase() + f.slice(1));
+    if (btn) btn.classList.toggle('on', f === val);
+  });
+  // Update all grid thumbnails immediately
+  document.querySelectorAll('#photoGrid .photo-thumb img').forEach(img => {
+    img.style.objectFit = val;
+  });
+}
+
+function pePaintCropOverlay() {
+  const cc = document.getElementById('peCropCanvas');
+  if (!peCropTab || !cc) return;
+  const ctx = cc.getContext('2d');
+  ctx.clearRect(0, 0, cc.width, cc.height);
+  if (!peCropRect) return;
+  const { x, y, w, h } = peCropRect;
+  // Dim outside
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.fillRect(0, 0, cc.width, cc.height);
+  // Clear the selection area
+  ctx.clearRect(x, y, w, h);
+  // Border
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x, y, w, h);
+  // Rule-of-thirds grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+  ctx.lineWidth   = 0.5;
+  for (let t = 1; t < 3; t++) {
+    ctx.beginPath(); ctx.moveTo(x + w*t/3, y); ctx.lineTo(x + w*t/3, y+h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y + h*t/3); ctx.lineTo(x+w, y + h*t/3); ctx.stroke();
+  }
+  // Corner handles
+  ctx.fillStyle = '#fff';
+  [x,x+w].forEach(cx => [y,y+h].forEach(cy => { ctx.fillRect(cx-4, cy-4, 8, 8); }));
+}
+
+// Crop events: registered lazily the first time the editor opens
+let _peCropEventsRegistered = false;
+function peRegisterCropEvents() {
+  if (_peCropEventsRegistered) return;
+  _peCropEventsRegistered = true;
+
+  function getCanvas() { return document.getElementById('peCanvas'); }
+  function canvasPoint(e) {
+    const c   = getCanvas();
+    const r   = c.getBoundingClientRect();
+    const scX = c.width  / r.width  || 1;
+    const scY = c.height / r.height || 1;
+    return { x: (e.clientX - r.left) * scX, y: (e.clientY - r.top) * scY };
+  }
+
+  document.getElementById('peCanvas').addEventListener('mousedown', e => {
+    if (!peCropTab) return;
+    e.preventDefault();
+    _peCropStart    = canvasPoint(e);
+    _peCropDragging = true;
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!_peCropDragging) return;
+    const p = canvasPoint(e);
+    const c = getCanvas(); if (!c) return;
+    let rx = Math.min(_peCropStart.x, p.x);
+    let ry = Math.min(_peCropStart.y, p.y);
+    let rw = Math.abs(p.x - _peCropStart.x);
+    let rh = Math.abs(p.y - _peCropStart.y);
+    if (rw < 4 || rh < 4) { peCropRect = null; pePaintCropOverlay(); return; }
+    rx = Math.max(0, Math.min(rx, c.width  - rw));
+    ry = Math.max(0, Math.min(ry, c.height - rh));
+    if (peCropRatio && rw > 0 && rh > 0) {
+      const lock = peCropRatio.w / peCropRatio.h;
+      if (rw / rh > lock) rw = Math.round(rh * lock);
+      else                 rh = Math.round(rw / lock);
+    }
+    peCropRect = { x: Math.round(rx), y: Math.round(ry), w: Math.round(rw), h: Math.round(rh) };
+    pePaintCropOverlay();
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (!_peCropDragging) return;
+    _peCropDragging = false;
+  });
+
+  // Touch support
+  document.getElementById('peCanvas').addEventListener('touchstart', e => {
+    if (!peCropTab) return;
+    e.preventDefault();
+    _peCropStart    = canvasPoint(e.touches[0]);
+    _peCropDragging = true;
+  }, { passive: false });
+  document.getElementById('peCanvas').addEventListener('touchmove', e => {
+    if (!_peCropDragging) return;
+    e.preventDefault();
+    const p = canvasPoint(e.touches[0]);
+    const c = getCanvas(); if (!c) return;
+    let rx = Math.min(_peCropStart.x, p.x), ry = Math.min(_peCropStart.y, p.y);
+    let rw = Math.abs(p.x - _peCropStart.x), rh = Math.abs(p.y - _peCropStart.y);
+    if (rw < 4 || rh < 4) { peCropRect = null; pePaintCropOverlay(); return; }
+    if (peCropRatio) {
+      const lock = peCropRatio.w / peCropRatio.h;
+      if (rw / rh > lock) rw = Math.round(rh * lock);
+      else                 rh = Math.round(rw / lock);
+    }
+    peCropRect = { x: Math.round(Math.max(0,rx)), y: Math.round(Math.max(0,ry)), w: Math.round(rw), h: Math.round(rh) };
+    pePaintCropOverlay();
+  }, { passive: false });
+  document.getElementById('peCanvas').addEventListener('touchend', () => { _peCropDragging = false; });
+}
+
+function peApplyCropNow() {
+  if (!peCropRect || peCropRect.w < 4 || peCropRect.h < 4) {
+    showNotif('⚠️ Selecione uma área de corte primeiro.'); return;
+  }
+  // Crop from the current main canvas
+  const src = document.getElementById('peCanvas');
+  const tmp = document.createElement('canvas');
+  tmp.width  = peCropRect.w;
+  tmp.height = peCropRect.h;
+  tmp.getContext('2d').drawImage(src, peCropRect.x, peCropRect.y, peCropRect.w, peCropRect.h, 0, 0, peCropRect.w, peCropRect.h);
+
+  // Replace peImg with cropped version
+  const newImg = new Image();
+  newImg.onload = () => {
+    peImg    = newImg;
+    peCropRect  = null;
+    peRotDeg    = 0;
+    peFlipH = peFlipV = false;
+    peBright = peContrast = peSat = peWarm = 0;
+    ['peBright','peContrast','peSat','peWarm'].forEach(id => document.getElementById(id).value = 0);
+    ['peBrightVal','peContrastVal','peSatVal','peWarmVal'].forEach(id => document.getElementById(id).textContent = '0');
+    peRenderCanvas();
+    document.getElementById('peFtrInfo').textContent = 'Corte aplicado! Salve quando quiser.';
+  };
+  newImg.src = tmp.toDataURL('image/jpeg', 0.97);
+}
+
+// ---- Apply & save ----
+function applyPhotoEdit() {
+  if (peIdx < 0 || !peImg) return;
+  // Render full-resolution version of the edit
+  const canvas = document.createElement('canvas');
+  const rotated = (peRotDeg === 90 || peRotDeg === 270);
+  const fw = rotated ? peImg.naturalHeight : peImg.naturalWidth;
+  const fh = rotated ? peImg.naturalWidth  : peImg.naturalHeight;
+  canvas.width  = fw;
+  canvas.height = fh;
+  const ctx = canvas.getContext('2d');
+
+  const br  = 1 + peBright   / 100;
+  const co  = 1 + peContrast / 100;
+  const sat = 1 + peSat      / 100;
+  const wu  = peWarm >= 0
+    ? `sepia(${peWarm / 100 * 30}%)`
+    : `hue-rotate(${-peWarm * 0.6}deg)`;
+  ctx.filter = `brightness(${br}) contrast(${co}) saturate(${sat}) ${wu}`;
+
+  ctx.save();
+  ctx.translate(fw / 2, fh / 2);
+  ctx.rotate((peRotDeg * Math.PI) / 180);
+  if (peFlipH) ctx.scale(-1, 1);
+  if (peFlipV) ctx.scale(1, -1);
+  const dw = rotated ? fh : fw;
+  const dh = rotated ? fw : fh;
+  ctx.drawImage(peImg, -dw / 2, -dh / 2, dw, dh);
+  ctx.restore();
+
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+  photoList[peIdx] = dataUrl;
+  closePhotoEditor();
+  renderPhotoGrid();
+  showNotif('✅ Foto salva!');
+}
+
+// ── CONTACT ────────────────────────────────────────────────────────────
+function contactProperty(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+  if (p.whatsapp) {
+    window.open(`https://wa.me/${p.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent('Olá! Tenho interesse no imóvel: ' + p.title)}`, '_blank', 'noopener');
+  } else if (p.email) {
+    window.location.href = `mailto:${p.email}?subject=Interesse: ${encodeURIComponent(p.title)}`;
+  } else {
+    openDetail(id);
+  }
+}
+
+// ── SETTINGS ───────────────────────────────────────────────────────────
+function changePassword() {
+  const p1 = document.getElementById('newPass1').value;
+  const p2 = document.getElementById('newPass2').value;
+  if (!p1 || p1.length < 6) { showNotif('⚠️ Senha deve ter ao menos 6 caracteres.'); return; }
+  if (p1 !== p2) { showNotif('⚠️ As senhas não coincidem.'); return; }
+  localStorage.setItem(ADMIN_PASS_KEY, p1);
+  document.getElementById('newPass1').value = '';
+  document.getElementById('newPass2').value = '';
+  showNotif('✅ Senha atualizada!');
+}
+
+function resetSampleData() {
+  if (!confirm('Restaurar os dados de exemplo? Isso substituirá todos os imóveis cadastrados.')) return;
+  properties = getSampleProperties();
+  saveToStorage();
+  renderGrid();
+  renderAdminList();
+  showNotif('✅ Dados de exemplo restaurados!');
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify({ properties, activeStates }, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'imoveis-linkrealty-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.properties) {
+        properties = data.properties;
+        saveToStorage();
+      }
+      if (data.activeStates) {
+        activeStates = data.activeStates;
+        if (!activeStates.includes('FL')) activeStates.unshift('FL');
+        saveStatesToStorage();
+        populateStateFilter();
+      }
+      renderGrid();
+      renderAdminList();
+      showNotif(`✅ Dados importados com sucesso!`);
+    } catch(err) {
+      showNotif('❌ Arquivo inválido.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+// ── NOTIFICATION ───────────────────────────────────────────────────────
+function showNotif(msg) {
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3200);
+}
+
+
+// ── START ──────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
